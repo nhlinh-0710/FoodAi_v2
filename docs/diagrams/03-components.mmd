@@ -1,0 +1,26 @@
+flowchart TD
+ R[React Router] --> Q[TanStack Query và api.ts]
+ Q --> W[Nginx]
+ W --> S[Spring Security]
+ S --> P[Hồ sơ]
+ S --> A[Admin]
+ S --> I[Ảnh và nhận diện]
+ I --> Y[FastAPI và YOLO]
+ S --> H[MealConfirmation]
+ H --> I
+ H --> D[FoodDiaryService]
+ D --> X[CatalogSelectionResolver]
+ S --> N[DailyNutritionService]
+ S --> C[FoodChatService]
+ C --> E[HitlCatalogNextMealService]
+ E --> X
+ E --> N
+ C --> N
+ S --> K[Kitchen và Cook Home]
+ K --> N
+ D --> DB[(MySQL)]
+ A --> DB
+ P --> DB
+ I --> DB
+ N --> DB
+ K --> DB

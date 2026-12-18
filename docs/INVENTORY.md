@@ -1,0 +1,2 @@
+# Kiểm kê bản nguồn
+Tag v1.0.0 giải tham chiếu đến afbb7338fc6d2817730a5ec12d12007ea28ef205. 689 tệp. Không có thư mục application, AGENTS.md, tài liệu Capstone đầy đủ hay tập ảnh phân chia. Đọc thêm 54 tài liệu lịch sử từ main 4605b881. Xem legacy-inventory.csv về hàm băm, phân loại sơ bộ, số dòng, dấu hiệu kiểm thử và route. Quét tự động toàn cây kết hợp đọc thủ công các đường nghiệp vụ trọng yếu. Không coi đây là review thủ công từng dòng.

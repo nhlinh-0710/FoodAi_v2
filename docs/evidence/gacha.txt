@@ -1,0 +1,5 @@
+Unfiltered candidate count 50
+PASS shellfish excluded recipes [12, 16] unique picks 28 cycle reset valid
+PASS egg excluded recipes [15, 30] unique picks 28 cycle reset valid
+PASS soy excluded recipes [2, 14] unique picks 28 cycle reset valid
+PASS shellfish+egg+soy excluded recipes [2, 12, 14, 15, 16, 30] unique picks 24 cycle reset valid

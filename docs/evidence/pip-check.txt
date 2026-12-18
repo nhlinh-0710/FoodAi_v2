@@ -1,0 +1,2 @@
+ultralytics 8.4.234 requires opencv-python, which is not installed.
+Verified by import: cv2 4.13.0 via opencv-python-headless 4.13.0.92, ultralytics 8.4.234. pip check remains nonzero.

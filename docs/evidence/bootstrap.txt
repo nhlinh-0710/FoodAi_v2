@@ -1,0 +1,2 @@
+New QA admin created with CLI, duplicate refused.
+Role confirmed. Temporary QA admin demoted and suspended. Existing token rejected.

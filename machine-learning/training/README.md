@@ -1,0 +1,3 @@
+# Điều kiện đánh giá lại
+
+Không huấn luyện trong bản bàn giao. Muốn thử ứng viên mới cần ảnh gốc có quyền sử dụng, nhãn polygon theo từng instance, nguồn ảnh, ngày thu nhận, nhóm phiên và chia train, validation, test có kiểm tra trùng. Tách theo phiên hoặc nguồn trước augmentation. Kiểm tra ảnh gần giống giữa các tập và số mẫu từng lớp, khóa tập test, giữ sha256 của manifest và cấu hình. Loại ảnh nhận dạng cá nhân. Không nhập tự động dữ liệu tác nghiệp vào tập huấn luyện. Đánh giá ứng viên và trọng số gốc trên cùng điều kiện rồi lập registry mới có người duyệt. Không thay file production tại chỗ.

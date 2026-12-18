@@ -1,0 +1,15 @@
+users meals items image-owners kitchen-plans variants
+43	55	71	66	8	178
+b545c38ee6245716d3bb01f20c52520a8f705d127c92788bc7d80fb1a21fe259  -
+ai-service exited
+backend exited
+frontend exited
+mysql exited
+start_to_healthy_s 30
+43	55	71	66	8	178
+b545c38ee6245716d3bb01f20c52520a8f705d127c92788bc7d80fb1a21fe259  -
+Equal after stop and start
+{"database":"AVAILABLE","status":"OK"}
+43	55	71	66	8	178
+b545c38ee6245716d3bb01f20c52520a8f705d127c92788bc7d80fb1a21fe259  -
+Equal after restart

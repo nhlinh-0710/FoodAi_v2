@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant T as Tab ghi
+ participant S as Spring
+ participant D as MySQL
+ participant U as Tab đọc
+ T->>S: Thêm, sửa hoặc xóa
+ S->>D: Giao dịch
+ S-->>T: Thành công
+ T->>T: Invalidate truy vấn
+ T->>U: BroadcastChannel refresh
+ U->>S: Query đang mở theo ngày
+ S->>D: Profile, mục tiêu, bữa và snapshot
+ S-->>U: Ngày, múi giờ, tổng biết và độ đầy đủ

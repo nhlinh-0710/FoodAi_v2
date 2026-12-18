@@ -1,0 +1,23 @@
+services:
+  frontend:
+    ports: !reset []
+  backend:
+    environment:
+      FOODAI_CORS_ALLOWED_ORIGINS: https://${SITE_HOST:?set SITE_HOST}
+  edge:
+    image: caddy:2-alpine
+    profiles: [approved]
+    depends_on:
+      frontend: {condition: service_healthy}
+    networks: [app]
+    ports: ["80:80","443:443"]
+    environment:
+      SITE_HOST: ${SITE_HOST:?}
+    volumes:
+      - ./infrastructure/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+      - proxyconfig:/config
+    mem_limit: 180m
+volumes:
+  certificates: {}
+  proxyconfig: {}

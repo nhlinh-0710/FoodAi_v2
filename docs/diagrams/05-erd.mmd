@@ -1,0 +1,169 @@
+erDiagram
+    admin_catalog_metadata {
+        varchar resource_type PK
+        bigint resource_id PK
+    }
+    admin_catalog_metadata_history {
+        bigint id PK
+    }
+    admin_request_receipts {
+        bigint id PK
+    }
+    audit_logs {
+        bigint id PK
+        bigint actor_user_id FK
+    }
+    auth_codes {
+        bigint id PK
+        bigint user_id FK
+    }
+    diary_items {
+        bigint id PK
+        bigint meal_id FK
+        bigint food_id FK
+        bigint variant_id FK
+        bigint recognition_item_id FK
+    }
+    diary_meals {
+        bigint id PK
+        bigint user_id FK
+    }
+    discovery_poi_assessments {
+        bigint id PK
+        bigint poi_id FK
+    }
+    discovery_pois {
+        bigint id PK
+    }
+    flyway_schema_history {
+        int installed_rank PK
+    }
+    food_aliases {
+        bigint id PK
+        bigint food_id FK
+    }
+    food_categories {
+        bigint id PK
+    }
+    food_portions {
+        bigint id PK
+        bigint food_id FK
+        bigint variant_id FK
+    }
+    food_variants {
+        bigint id PK
+        bigint food_id FK
+    }
+    foods {
+        bigint id PK
+        bigint category_id FK
+        bigint created_by FK
+        bigint updated_by FK
+    }
+    kitchen_plans {
+        bigint user_id PK, FK
+        bigint recipe_id PK
+    }
+    meal_receipts {
+        bigint user_id PK, FK
+        char request_id PK
+        bigint meal_id FK
+    }
+    model_food_classes {
+        bigint id PK
+        bigint food_id FK
+    }
+    owned_images {
+        varchar image_url PK
+        bigint user_id FK
+    }
+    recognition_feedback {
+        bigint id PK
+        bigint recognition_item_id FK
+        bigint user_id FK
+        bigint previous_food_id FK
+        bigint corrected_food_id FK
+    }
+    recognition_items {
+        bigint id PK
+        bigint session_id FK
+        bigint predicted_food_id FK
+        bigint selected_food_id FK
+    }
+    recognition_sessions {
+        bigint id PK
+        bigint user_id FK
+    }
+    recommendation_items {
+        bigint id PK
+        bigint run_id FK
+        bigint food_id FK
+    }
+    recommendation_runs {
+        bigint id PK
+        bigint user_id FK
+        bigint goal_id FK
+    }
+    user_allergies {
+        bigint id PK
+        bigint user_id FK
+    }
+    user_dietary_preferences {
+        bigint id PK
+        bigint user_id FK
+    }
+    user_goals {
+        bigint id PK
+        bigint user_id FK
+    }
+    user_profiles {
+        bigint user_id PK, FK
+    }
+    user_settings {
+        bigint user_id PK, FK
+    }
+    users {
+        bigint id PK
+    }
+    weight_logs {
+        bigint id PK
+        bigint user_id FK
+    }
+    users |o--o{ audit_logs : actor_user_id
+    users ||--o{ auth_codes : user_id
+    foods |o--o{ diary_items : food_id
+    diary_meals ||--o{ diary_items : meal_id
+    recognition_items |o--o{ diary_items : recognition_item_id
+    food_variants |o--o{ diary_items : variant_id_and_food_id
+    users ||--o{ diary_meals : user_id
+    discovery_pois ||--o{ discovery_poi_assessments : poi_id
+    foods ||--o{ food_aliases : food_id
+    foods ||--o{ food_portions : food_id
+    food_variants |o--o{ food_portions : variant_id_and_food_id
+    foods ||--o{ food_variants : food_id
+    food_categories |o--o{ foods : category_id
+    users |o--o{ foods : created_by
+    users |o--o{ foods : updated_by
+    users ||--o{ kitchen_plans : user_id
+    users ||--o{ meal_receipts : user_id
+    diary_meals |o--o{ meal_receipts : meal_id
+    foods ||--o{ model_food_classes : food_id
+    users ||--o{ owned_images : user_id
+    foods |o--o{ recognition_feedback : corrected_food_id
+    recognition_items ||--o{ recognition_feedback : recognition_item_id
+    foods |o--o{ recognition_feedback : previous_food_id
+    users ||--o{ recognition_feedback : user_id
+    foods |o--o{ recognition_items : predicted_food_id
+    foods |o--o{ recognition_items : selected_food_id
+    recognition_sessions ||--o{ recognition_items : session_id
+    users ||--o{ recognition_sessions : user_id
+    foods |o--o{ recommendation_items : food_id
+    recommendation_runs ||--o{ recommendation_items : run_id
+    user_goals |o--o{ recommendation_runs : goal_id
+    users ||--o{ recommendation_runs : user_id
+    users ||--o{ user_allergies : user_id
+    users ||--o{ user_dietary_preferences : user_id
+    users ||--o{ user_goals : user_id
+    users ||--o| user_profiles : user_id
+    users ||--o| user_settings : user_id
+    users ||--o{ weight_logs : user_id

@@ -1,0 +1,21 @@
+test_build_has_no_errors (test_variant_catalog.CatalogInvariants.test_build_has_no_errors) ... ok
+test_components_are_primary_and_atwater_consistent (test_variant_catalog.CatalogInvariants.test_components_are_primary_and_atwater_consistent) ... ok
+test_fix1_check_constraint_explicit_not_null_and_nonblank_source (test_variant_catalog.CatalogInvariants.test_fix1_check_constraint_explicit_not_null_and_nonblank_source) ... ok
+test_fix2_seed_pre_commit_assertions (test_variant_catalog.CatalogInvariants.test_fix2_seed_pre_commit_assertions) ... ok
+test_fix3_exact_20_model_mapping_guards (test_variant_catalog.CatalogInvariants.test_fix3_exact_20_model_mapping_guards) ... ok
+test_fix7_estimated_recipes_with_primary_ingredients_stay_estimated (test_variant_catalog.CatalogInvariants.test_fix7_estimated_recipes_with_primary_ingredients_stay_estimated) ... ok
+test_generated_sql_guards_target_database (test_variant_catalog.CatalogInvariants.test_generated_sql_guards_target_database) ... ok
+test_identical_values_only_for_documented_equivalent_variants (test_variant_catalog.CatalogInvariants.test_identical_values_only_for_documented_equivalent_variants) ... ok
+test_meal_receipt_and_snapshot_protection (test_variant_catalog.CatalogInvariants.test_meal_receipt_and_snapshot_protection) ... ok
+test_no_destructive_downgrade_or_diary_drop (test_variant_catalog.CatalogInvariants.test_no_destructive_downgrade_or_diary_drop) ... ok
+test_pending_is_null_never_zero_and_available_is_positive (test_variant_catalog.CatalogInvariants.test_pending_is_null_never_zero_and_available_is_positive) ... ok
+test_recipe_per100_recomputes_from_components_and_final_weight (test_variant_catalog.CatalogInvariants.test_recipe_per100_recomputes_from_components_and_final_weight) ... ok
+test_restore_requires_confirmation_and_safety_backup (test_variant_catalog.CatalogInvariants.test_restore_requires_confirmation_and_safety_backup) ... ok
+test_twenty_foods_each_with_other_and_at_least_one_nutrition_variant (test_variant_catalog.CatalogInvariants.test_twenty_foods_each_with_other_and_at_least_one_nutrition_variant) ... ok
+test_v1_secondary_values_were_replaced_by_nin (test_variant_catalog.CatalogInvariants.test_v1_secondary_values_were_replaced_by_nin) ... ok
+test_verified_only_for_same_dish_direct_entries (test_variant_catalog.CatalogInvariants.test_verified_only_for_same_dish_direct_entries) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.027s
+
+OK

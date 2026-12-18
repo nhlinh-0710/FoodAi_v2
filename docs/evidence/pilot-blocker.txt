@@ -1,0 +1,5 @@
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.332 s <<< FAILURE! -- in com.foodai.backend.discovery.poi.PoiRemediationTest
+java.nio.file.NoSuchFileException: ../../work/OVERTURE-POI-PILOT/evidence/source-id-duplicates.json
+[ERROR]   PoiRemediationTest.retainedPilotSchemasLoadWithoutTreatingMissingArraysAsEmpty__AC11:100 » NoSuchFile ../../work/OVERTURE-POI-PILOT/evidence/source-id-duplicates.json
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0
+[INFO] BUILD FAILURE

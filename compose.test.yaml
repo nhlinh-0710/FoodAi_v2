@@ -1,0 +1,5 @@
+services:
+  ai-service:
+    volumes:
+      - ./apps/ai-service/tests:/app/tests:ro
+      - ./tests/fixtures:/fixtures:ro

@@ -1,0 +1,11 @@
+flowchart LR
+ subgraph host[Máy cục bộ]
+  B[Trình duyệt] -->|127.0.0.1 cổng 8092| F[Nginx 80]
+  F -->|app| J[Spring Boot 8080]
+  J -->|inference| A[FastAPI 8000]
+  J -->|storage| M[MySQL 3306]
+  J --> U[(uploads)]
+  M --> DB[(db)]
+  A --> W[Trọng số đóng gói]
+ end
+ J -->|HTTPS khi tìm quán| O[OSM]

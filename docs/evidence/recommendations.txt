@@ -1,0 +1,8 @@
+PASS BREAKFAST full pool 40 after excluding top five foods 30 budget counts [0, 2, 10, 38]
+PASS LUNCH full pool 40 after excluding top five foods 30 budget counts [0, 2, 10, 38]
+PASS DINNER full pool 40 after excluding top five foods 30 budget counts [0, 2, 10, 38]
+PASS SNACK full pool 40 after excluding top five foods 30 budget counts [0, 2, 10, 38]
+PASS egg keyword exclusions and allergy warnings across 38 ranked candidates
+PASS shellfish keyword exclusions and allergy warnings across 16 ranked candidates
+PASS vegetarian selection based on catalog names: ['mi quang mi quang chay', 'banh khot banh khot chay', 'banh xeo banh xeo chay', 'banh mi banh mi chay', 'banh cuon banh cuon khong nhan (banh cuon chay)', 'banh bao banh bao chay nhan rau nam (do chay)', 'goi cuon goi cuon chay', 'banh mi banh mi khong nhan', 'banh bao banh bao khong nhan']
+PASS cleared preferences restore original ordering

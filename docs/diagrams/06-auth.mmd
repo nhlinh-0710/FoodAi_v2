@@ -1,0 +1,20 @@
+sequenceDiagram
+ actor U as User
+ participant UI as React
+ participant S as Spring
+ participant DB as MySQL
+ U->>UI: Đăng nhập
+ UI->>S: POST auth/login
+ S->>DB: Tìm email chuẩn hóa
+ S->>S: BCrypt, trạng thái và vai trò
+ S-->>UI: JWT có ver và thời hạn
+ UI->>S: Bearer trên yêu cầu me
+ S->>DB: Đối chiếu user, trạng thái và token_version
+ alt Hợp lệ
+ S-->>UI: Hồ sơ tương ứng
+ else Không hợp lệ
+ S-->>UI: HTTP 401
+ end
+ UI->>S: POST session/logout
+ S->>DB: Tăng token_version
+ UI->>UI: Xóa session và bộ nhớ đệm

@@ -1,0 +1,24 @@
+ℹ tests 253
+ℹ suites 0
+ℹ pass 253
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1054.085276
+ℹ tests 76
+ℹ suites 0
+ℹ pass 76
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 899.356976
+[INFO] Tests run: 259, Failures: 0, Errors: 0, Skipped: 0
+----------------------------------------------------------------------
+Ran 16 tests in 0.017s
+
+OK
+ModuleNotFoundError: No module named 'ultralytics'
+ModuleNotFoundError: No module named 'ultralytics'
+FAILED (errors=2)

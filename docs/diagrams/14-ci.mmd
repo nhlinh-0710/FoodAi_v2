@@ -1,0 +1,10 @@
+flowchart LR
+ E[Push main hoặc PR hoặc chạy tay] --> A[Kiểm tra source]
+ A --> F[Web lint, typecheck, Vitest và build]
+ F --> M[Python catalog và JUnit]
+ M --> T[Trivy và npm audit]
+ E --> B[Cài đặt trên runner sạch]
+ B --> C[Compose và Flyway]
+ C --> Y[Kiểm thử AI]
+ Y --> I[Kiểm thử API, bảo mật, Chromium và axe]
+ I --> Z[Dừng dịch vụ]

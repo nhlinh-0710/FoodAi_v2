@@ -1,0 +1,86 @@
+name: FoodAI v2 verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Frontend
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+          npm test
+          npm run build
+          npm audit --audit-level=moderate
+      - name: Catalog and migration checks
+        run: python -B -m unittest discover -s database/tests -v
+      - name: Backend
+        working-directory: apps/backend
+        run: mvn -B package "$(cat ../../tests/integration/junit.args)"
+      - name: Secrets and dependency scan
+        uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret,vuln,misconfig
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: false
+  installation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Clean local installation
+        run: |
+          python -m pip install httpx==0.28.1
+          bash start.sh
+          bash status.sh
+          docker compose exec -T mysql sh -c 'MYSQL_PWD=$APP_PASSWORD mysql -h127.0.0.1 -ufoodai_runtime -B foodai_v2' <database/tests/integrity.sql
+      - name: AI contracts and real inference
+        run: |
+          docker compose -f compose.yaml -f compose.test.yaml up -d --no-build --wait ai-service
+          docker compose exec -T ai-service env -u FOODAI_AI_API_KEY python -m unittest discover -s tests -v
+          docker compose exec -T ai-service python - <machine-learning/evaluation/smoke.py
+          docker compose exec -T ai-service python - <machine-learning/evaluation/stress.py
+      - name: API security and Chromium
+        env:
+          FOODAI_QA: private-v2-test
+        run: |
+          (cd apps/web && npm ci && npx playwright install chromium --with-deps)
+          python tests/integration/acceptance.py
+      - name: Stop QA services
+        if: always()
+        run: if test -f .env; then bash stop.sh; fi

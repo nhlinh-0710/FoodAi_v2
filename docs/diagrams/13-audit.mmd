@@ -1,0 +1,9 @@
+flowchart LR
+ A[PATCH hợp lệ] --> T[Giao dịch Admin]
+ T --> U[Thay đổi dữ liệu]
+ U -->|Danh mục| V[admin_catalog_metadata]
+ V --> H[admin_catalog_metadata_history]
+ T --> L[audit_logs]
+ T --> R[admin_request_receipts]
+ H --> X[Admin xem lịch sử]
+ L --> X

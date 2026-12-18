@@ -1,0 +1,8 @@
+fastapi==0.168.3
+starlette==1.11.0
+opentelemetry-api==1.46.2
+uvicorn==0.40.0
+ultralytics==8.4.234
+python-multipart==0.0.35
+pillow==13.0.0
+httpx==0.28.1

@@ -1,0 +1,13 @@
+PowerShell 7.4.19 on Linux. Parsed without syntax error.
+start.ps1
+status.ps1
+stop.ps1
+backup-db.ps1
+common.ps1
+create-admin.ps1
+restore-db.ps1
+status.ps1 returned 127.0.0.1:8092
+backup-db.ps1 dump bytes 992936
+backup-db.sh dump bytes 901580
+restore-db.sh declined without exact confirmation.
+restore-check.txt contains successful migration count, variants, meals, owned images in separate empty recovery database.

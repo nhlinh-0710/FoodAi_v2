@@ -1,0 +1,23 @@
+> foodai-web@2.0.0 lint
+> eslint src
+> foodai-web@2.0.0 typecheck
+> tsc --noEmit
+> foodai-web@2.0.0 test
+> vitest run src
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+> foodai-web@2.0.0 build
+> tsc -b && vite build --outDir ../../../work/site-round --emptyOutDir
+✓ 2191 modules transformed.
+dist/index.html                    0.51 kB │ gzip:   0.33 kB
+dist/assets/places-CIGW-MKW.css   15.61 kB │ gzip:   6.46 kB
+dist/assets/index-DWj8HaAd.css    21.22 kB │ gzip:   6.27 kB
+dist/assets/check-C5FujSnA.js      0.12 kB │ gzip:   0.14 kB
+dist/assets/search-CUSNahQF.js     0.17 kB │ gzip:   0.17 kB
+dist/assets/kitchen-DLLD4KGm.js    5.86 kB │ gzip:   2.41 kB
+dist/assets/tools-iBdNfnN-.js     14.15 kB │ gzip:   5.28 kB
+dist/assets/admin-Dr-L1yBK.js     15.42 kB │ gzip:   5.58 kB
+dist/assets/scan-KN9c43rI.js      38.46 kB │ gzip:  12.40 kB
+dist/assets/places-W3_YDSAz.js   154.62 kB │ gzip:  45.72 kB
+dist/assets/index-0NSDquPS.js    389.16 kB │ gzip: 123.20 kB
+✓ built in 4.24s

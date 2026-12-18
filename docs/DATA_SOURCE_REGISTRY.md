@@ -1,0 +1,2 @@
+# Nguồn
+Đọc NOTICE, database/data/*/PROVENANCE.md, database/data/data03/ATTRIBUTION.md, database/catalog/variants và apps/backend/src/main/resources/data. NIN và USDA cung cấp tham chiếu, recipe và proxy là ước tính. 30 công thức tại nhà độc lập với 20 lớp YOLO. 76 giá bếp và 20 khoảng giá ăn ngoài chỉ là tham khảo địa phương. Không dùng chain-registry rỗng để báo giá thực. Trước khi phân phối thương mại cần rà soát quyền từng nguồn, nhất là NIN và ảnh.

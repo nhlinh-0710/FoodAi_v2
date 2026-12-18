@@ -1,0 +1,19 @@
+test_edges_and_odd_tick_width (test_bbox.BboxContractTest.test_edges_and_odd_tick_width) ... ok
+test_random_boxes (test_bbox.BboxContractTest.test_random_boxes) ... ok
+test_reject_invalid (test_bbox.BboxContractTest.test_reject_invalid) ... ok
+test_health_reports_model_metadata_without_secrets (test_model_and_hitl_contract.HitlHttpContractTests.test_health_reports_model_metadata_without_secrets) ... ok
+test_optional_api_key_enforced_when_configured (test_model_and_hitl_contract.HitlHttpContractTests.test_optional_api_key_enforced_when_configured) ... ok
+test_predict_and_multipart_preserve_duplicate_instances_and_hitl_fields (test_model_and_hitl_contract.HitlHttpContractTests.test_predict_and_multipart_preserve_duplicate_instances_and_hitl_fields) ... ok
+test_missing_model_raises_before_yolo_no_silent_download (test_model_and_hitl_contract.ModelLoaderTests.test_missing_model_raises_before_yolo_no_silent_download) ... ok
+test_resolve_model_path_default_and_env_override (test_model_and_hitl_contract.ModelLoaderTests.test_resolve_model_path_default_and_env_override) ... ok
+test_validate_accepts_detect_and_segment_rejects_bad_task_or_classes (test_model_and_hitl_contract.ModelLoaderTests.test_validate_accepts_detect_and_segment_rejects_bad_task_or_classes) ... ok
+test_cross_class_duplicate_on_same_region_keeps_higher_confidence (test_model_and_hitl_contract.PredictorMultiInstanceTests.test_cross_class_duplicate_on_same_region_keeps_higher_confidence) ... ok
+test_preserves_duplicate_classes_and_handles_segmentation_masks (test_model_and_hitl_contract.PredictorMultiInstanceTests.test_preserves_duplicate_classes_and_handles_segmentation_masks) ... ok
+test_same_class_separate_portions_are_never_merged (test_model_and_hitl_contract.PredictorMultiInstanceTests.test_same_class_separate_portions_are_never_merged) ... ok
+test_untrusted_url_rejected_before_download (test_predict_contract.PredictHttpContractTest.test_untrusted_url_rejected_before_download) ... ok
+test_url_predict_edge_box_satisfies_java_decimal_contract (test_predict_contract.PredictHttpContractTest.test_url_predict_edge_box_satisfies_java_decimal_contract) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.265s
+
+OK

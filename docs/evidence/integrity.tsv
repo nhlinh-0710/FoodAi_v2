@@ -1,0 +1,57 @@
+mysql_release
+8.0.46
+version	success
+1	1
+2	1
+3	1
+4	1
+tables_total
+31
+CONSTRAINT_TYPE	COUNT(*)
+PRIMARY KEY	31
+CHECK	68
+UNIQUE	15
+FOREIGN KEY	38
+mappings	labels	food_ids
+20	20	20
+class_label	food_id
+banh_bao	1
+banh_can	2
+banh_cuon	3
+banh_khot	4
+banh_mi	5
+banh_xeo	6
+bun_bo	7
+bun_cha	8
+ca_chien	9
+chao_long	10
+com_ga	11
+com_tam	12
+ga_nuong	13
+ga_ran	14
+goi_cuon	15
+mi_quang	16
+nem_nuong	17
+pho_bo	18
+thit_kho_trung	19
+xoi_man	20
+variants	distinct_keys
+178	178
+nutrition_status	data_quality	COUNT(*)
+AVAILABLE	VERIFIED	11
+AVAILABLE	ESTIMATED	137
+PENDING	NULL	30
+bad_macros
+0
+invalid_portions
+0
+orphan_diary
+0
+bad_receipts
+0
+orphan_image
+0
+history_records
+81
+EXPLAIN
+-> Covering index lookup on diary_meals using ix_history_record (user_id=3, local_meal_date=DATE'2026-12-17') (reverse)  (cost=0.652 rows=4) (actual time=0.00943..0.0115 rows=4 loops=1)\n

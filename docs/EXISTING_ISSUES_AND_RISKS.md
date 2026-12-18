@@ -1,0 +1,2 @@
+# Phát hiện khi kiểm toán
+README database mô tả 18 bảng cũ. SQL init kiểm 27. Kiểm tra sức khỏe phụ thuộc đúng 444 khẩu phần sẽ báo lỗi sau khi mở rộng danh mục. Có nhánh mock AI và fallback, ảnh local cho phép đọc công khai, đăng ký gắn thời điểm xác thực email khi chưa gửi thư, CORS wildcard riêng ở upload. Bootstrap bash dùng Python trên host và ghép SQL email. Không nhập cấu hình staging. LIVE-ACCEPT-01 của main mô tả phạm vi khác, không chứng minh kết quả của tag.

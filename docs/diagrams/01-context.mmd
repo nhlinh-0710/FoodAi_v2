@@ -1,0 +1,7 @@
+flowchart LR
+ User[Người dùng] -->|Ảnh và lựa chọn| F[FoodAI 2.0]
+ Admin[Quản trị viên] -->|Phiên có vai trò ADMIN| F
+ F -->|Thông tin bữa ăn| User
+ F -->|Tìm kiếm theo yêu cầu| P[Photon và Nominatim]
+ F -->|Lớp bản đồ| O[OpenStreetMap]
+ User -. Bấm Chỉ đường .-> G[Google Maps]

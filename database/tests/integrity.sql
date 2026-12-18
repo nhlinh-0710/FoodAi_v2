@@ -1,0 +1,15 @@
+SELECT VERSION() mysql_release;
+SELECT version,success FROM flyway_schema_history ORDER BY installed_rank;
+SELECT COUNT(*) tables_total FROM information_schema.tables WHERE table_schema=DATABASE();
+SELECT constraint_type, COUNT(*) FROM information_schema.table_constraints WHERE table_schema=DATABASE() GROUP BY constraint_type;
+SELECT COUNT(*) mappings,COUNT(DISTINCT class_label) labels,COUNT(DISTINCT food_id) food_ids FROM model_food_classes;
+SELECT class_label,food_id FROM model_food_classes ORDER BY food_id;
+SELECT COUNT(*) variants,COUNT(DISTINCT food_id,variant_key) distinct_keys FROM food_variants;
+SELECT nutrition_status,data_quality,COUNT(*) FROM food_variants GROUP BY 1,2;
+SELECT COUNT(*) bad_macros FROM food_variants WHERE (nutrition_status='AVAILABLE' AND (calories_per_100g_kcal IS NULL OR protein_per_100g_g IS NULL OR carbs_per_100g_g IS NULL OR fat_per_100g_g IS NULL)) OR (nutrition_status='PENDING' AND calories_per_100g_kcal IS NOT NULL);
+SELECT COUNT(*) invalid_portions FROM food_portions p LEFT JOIN foods f ON p.food_id=f.id LEFT JOIN food_variants v ON v.id=p.variant_id WHERE f.id IS NULL OR p.grams<=0 OR (p.variant_id IS NOT NULL AND (v.id IS NULL OR v.food_id<>p.food_id));
+SELECT COUNT(*) orphan_diary FROM diary_items i LEFT JOIN diary_meals m ON i.meal_id=m.id WHERE m.id IS NULL;
+SELECT COUNT(*) bad_receipts FROM meal_receipts r JOIN diary_meals d ON d.id=r.meal_id WHERE r.user_id<>d.user_id;
+SELECT COUNT(*) orphan_image FROM owned_images i LEFT JOIN users u ON u.id=i.user_id WHERE u.id IS NULL;
+SELECT COUNT(*) history_records FROM admin_catalog_metadata_history;
+EXPLAIN ANALYZE SELECT id FROM diary_meals WHERE user_id=3 AND local_meal_date='2026-12-17' ORDER BY eaten_at_utc DESC;

@@ -1,0 +1,10 @@
+{"cpu": "AMD EPYC 9V74 80-Core Processor", "cpu_max": "400000 100000", "memory_max": "17179869184"}
+{"diary/daily-summary": {"n": 20, "median_ms": 19.45, "p95_ms": 153.85}}
+{"foods/1/variants": {"n": 20, "median_ms": 17.5, "p95_ms": 24.22}}
+{"recommendations/eat-out": {"n": 20, "median_ms": 116.06, "p95_ms": 340.15}}
+{"discovery/feed": {"n": 20, "median_ms": 16.06, "p95_ms": 22.06}}
+{"browser": "156.0.8078.79", "login_ready_ms": 367, "login_fcp_ms": 320}
+{"/nhat-ky": 109.2}
+{"/kham-pha": 64.9}
+{"/nau-an": 234.1}
+{"/tro-ly": 56.6}

@@ -1,0 +1,10 @@
+{"success": true, "message": "FoodAI AI Service is healthy", "model_loaded": true, "model_version": "foodai-yolov8-v1", "model_task": "segment", "model_path": "/app/models/foodai-yolov8-seg-v1.pt", "class_count": 20}
+{"file": "banh-xeo.png", "ms": 392.1, "instances": [["banh_xeo", 0.4227, true]], "server_peak_rss_kib": 604036}
+{"file": "black.png", "ms": 292.2, "instances": [], "server_peak_rss_kib": 608052}
+{"file": "blank.png", "ms": 512.3, "instances": [], "server_peak_rss_kib": 608124}
+{"file": "com-tam.png", "ms": 279.3, "instances": [], "server_peak_rss_kib": 608124}
+{"file": "family-table.png", "ms": 319.7, "instances": [], "server_peak_rss_kib": 608124}
+{"file": "gray.png", "ms": 357.5, "instances": [], "server_peak_rss_kib": 608124}
+{"file": "mixed.png", "ms": 226.0, "instances": [["ca_chien", 0.5758, true], ["pho_bo", 0.5417, true]], "server_peak_rss_kib": 608124}
+{"file": "pho.png", "ms": 363.4, "instances": [["pho_bo", 0.614, true]], "server_peak_rss_kib": 608124}
+{"file": "same-class.png", "ms": 227.1, "instances": [["pho_bo", 0.5346, true], ["pho_bo", 0.5243, true]], "server_peak_rss_kib": 608124}

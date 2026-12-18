@@ -1,0 +1,31 @@
+# FoodAI 2.0 • TEST RESULTS
+
+- **A** Frontend v1 253 + 76, kiểm tra danh mục 16 đạt.
+
+- **B** Docker engine và Compose đã phản hồi.
+
+- **C** npm install hoàn tất.
+
+- **D** 20/20/178/444, 11/137/30. Không user hay bữa ăn.
+
+- **E** Chờ regression HTTP.
+
+- **F** 14 unittest. Chín ảnh qua HTTP tại docs/evidence/ai.jsonl.
+
+- **G** Có kiểm thử JUnit và Chromium, cần xác minh với MySQL.
+
+- **H** Bếp đã lưu kế hoạch qua trình duyệt.
+
+- **I** Kiểm thử điều hướng, câu hỏi nhật ký trong Chromium.
+
+- **J** Đã tải các màn quản trị ở bảy viewport.
+
+- **K** 10 Vitest, lint, typecheck, build. npm audit 0.
+
+- **L** Compose hợp lệ. Bốn container khỏe, stop/start 29 giây. Nạp dump vào schema riêng. PowerShell 7 Linux đã parse.
+
+- **M** 592 JUnit chọn lọc, 16 catalog, 14 AI, 13 web, 5 Playwright trong các lượt riêng. 203 ảnh, 58 axe.
+
+- **N** 593 JUnit, 13 Vitest, 14 AI, 16 catalog, 5 ca Playwright đạt. Kiểm chứng 4 vòng Gacha qua HTTP. 32/36 AT và 17/30 gate đạt.
+
+- **R2** 594 JUnit chọn lọc đạt cả hai lượt. Ca pilot riêng lỗi tệp ngoài kho. Đạt 13 Vitest, 14 AI, 16 catalog, 8 Playwright. Kiểm tra 72 lượt axe, 175 lượt liên kết bàn phím. SQL và 66 ảnh khôi phục riêng khớp.

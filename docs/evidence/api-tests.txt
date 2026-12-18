@@ -1,0 +1,16 @@
+PASS AT21/30 RBAC and invalid signature
+PASS AT02/12 effective dates and eligibility
+PASS AT07/13/25/26 simultaneous confirm, unknown and partial 276.0
+PASS AT31 account isolation for meals and photos
+PASS AT32/33 truncated PNG, fake WebP, MIME mismatch and oversized 400 413
+PASS AT11/14/20 context, recommendations, assistant FOODAI_LOCAL_DATA
+PASS AT16/17 pantry, servings, shopping cost 150.0 300.0 150.0
+PASS kitchen unit validation, version conflict, isolation and deletion
+PASS AT19 shellfish context and sampled result PICKED 28
+PASS metadata allowlist, role injection, literal query, model archive guard
+PASS AT22/23 food and portion synchronization
+PASS AT22/23/24/25 catalog visibility, snapshot and replay 277.0
+PASS AT26/27 stale edit rejected [200, 409]
+PASS AT28 suspension invalidates old session after reactivation
+PASS AT29 sole admin protected 409
+PASS AT01 logout invalidates JWT

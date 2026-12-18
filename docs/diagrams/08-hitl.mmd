@@ -1,0 +1,17 @@
+sequenceDiagram
+ actor U as Người dùng
+ participant R as React
+ participant A as MealConfirmation
+ participant D as MySQL
+ U->>R: Chọn biến thể, khẩu phần, thêm hoặc bỏ món
+ R->>A: POST diary/confirm cùng UUID
+ A->>D: Khóa người dùng và tìm receipt
+ alt Đã dùng cùng nội dung
+ A-->>R: Bữa ăn đã lưu
+ else UUID cũ khác nội dung
+ A-->>R: HTTP 409
+ else Mới
+ A->>D: Review, ghi bữa, snapshot và receipt trong một giao dịch
+ D-->>A: Commit hoặc rollback
+ A-->>R: Kết quả giao dịch
+ end

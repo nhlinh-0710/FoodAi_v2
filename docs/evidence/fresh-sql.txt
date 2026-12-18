@@ -1,0 +1,33 @@
+The unmodified V1 guard rejected another schema (1242). Rehearsal uses identical SQL except for the literal target name in the three V1/V2 database guards.
+clean_init_target_db ok
+schema_27_tables ok
+clean_seed_target_db ok
+empty_clean_db ok
+public_foods_20_sanitized ok
+target_database ok
+model_mapping_total_20 ok
+model_mapping_exact_labels ok
+model_mapping_unique_labels ok
+model_mapping_distinct_foods ok
+schema_present ok
+not_yet_seeded ok
+variants_count ok
+available_count ok
+estimated_count ok
+verified_count ok
+pending_count ok
+other_count ok
+other_always_pending ok
+portions_count ok
+all_20_base_foods_covered ok
+every_base_food_has_other ok
+every_base_food_has_available ok
+available_variant_three_portions ok
+no_available_null_nutrition ok
+no_pending_nonnull_nutrition ok
+portion_variant_food_integrity ok
+variant_food_integrity ok
+zero_personal_data ok
+pristine SQL V1-V4 users, foods, variants, portions, new revisions
+0	20	178	444	2
+PASS SQL scripts, new empty database, no Docker build

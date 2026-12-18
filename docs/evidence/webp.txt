@@ -1,0 +1,3 @@
+Valid WebP 200
+Invalid bad.webp 400
+Invalid test.jpg 400

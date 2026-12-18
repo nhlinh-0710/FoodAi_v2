@@ -1,0 +1,9 @@
+{"case": "no-key", "http": 401, "ms": 36.0, "detections": []}
+{"case": "truncated", "http": 400, "ms": 3.8, "detections": []}
+{"case": "gaussian-sigma-10", "http": 200, "ms": 252.3, "detections": []}
+{"case": "left-50pct-occluded", "http": 200, "ms": 270.1, "detections": [["pho_bo", 0.4602]]}
+{"case": "out-of-domain-checker", "http": 200, "ms": 323.4, "detections": []}
+{"case": "burst-3", "http": 429, "ms": 31.0, "detections": []}
+{"case": "burst-1", "http": 429, "ms": 34.9, "detections": []}
+{"case": "burst-2", "http": 429, "ms": 34.9, "detections": []}
+{"case": "burst-0", "http": 200, "ms": 427.0, "detections": [["pho_bo", 0.614]]}

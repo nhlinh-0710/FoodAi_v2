@@ -1,0 +1,16 @@
+:root {
+  --forest: #153f31;
+  --pine: #176344;
+  --lime: #d7f588;
+  --ink: #172d25;
+  --muted: #596d62;
+  --line: #e1e7df;
+  --bg: #f6f8f4;
+  --paper: #fff;
+  --error: #9e3626;
+  --r: 22px;
+  --gap: 22px;
+  --small: 14px;
+  --shadow: 0 8px 34px #193a2810;
+  --icon: 20px;
+}

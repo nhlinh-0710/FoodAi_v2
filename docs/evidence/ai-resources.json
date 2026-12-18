@@ -1,0 +1,1 @@
+{"server_before": {"cpu_seconds": 19.23, "rss_kib": 602872, "peak_rss_kib": 603376}, "server_after": {"cpu_seconds": 27.97, "rss_kib": 595996, "peak_rss_kib": 608124}, "elapsed_seconds": 3.342, "avg_cpu_cores": 2.616}

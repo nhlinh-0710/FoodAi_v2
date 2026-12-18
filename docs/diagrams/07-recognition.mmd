@@ -1,0 +1,11 @@
+flowchart LR
+ U[Chọn ảnh] --> F[Kiểm tra MIME và giải mã]
+ F --> O[Lưu ảnh và chủ sở hữu]
+ O --> S[Tạo phiên nhận diện]
+ S --> P[Kiểm tra API key, giới hạn, kích thước]
+ P --> Y[YOLO segment 20 lớp]
+ Y --> B[Chuẩn hóa bbox và độ tin cậy]
+ B --> H{Có vùng?}
+ H -->|Có| R[Kiểm tra từng vùng]
+ H -->|Không| M[Thêm món thủ công]
+ P -->|Bận hoặc lỗi| X[Hiện lỗi và cho phép nhập tay]

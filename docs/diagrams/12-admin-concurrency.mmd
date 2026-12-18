@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant A as Admin A
+ participant B as Admin B
+ participant S as Spring
+ participant D as MySQL
+ A->>S: GET bản ghi
+ S-->>A: ETag v1
+ B->>S: GET bản ghi
+ S-->>B: ETag v1
+ A->>S: PATCH, v1, UUID A
+ S->>D: Khóa Admin, receipt và bản ghi
+ S->>D: Ghi dữ liệu, lịch sử và audit
+ S-->>A: HTTP 200 v2
+ B->>S: PATCH, v1, UUID B
+ S->>D: So sánh phiên bản hiện hành
+ S-->>B: HTTP 409

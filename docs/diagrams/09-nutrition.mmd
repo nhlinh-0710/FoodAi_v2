@@ -1,0 +1,12 @@
+flowchart TD
+ F[Food và variant] --> V{Khối lượng hợp lệ?}
+ V -->|Trực tiếp| G[Gram]
+ V -->|Khẩu phần| X[Gram mẫu nhân số phần]
+ X --> G
+ V -->|Không| E[Lỗi kiểm tra]
+ G --> K{Có cơ sở trên 100 g?}
+ K -->|Có| C[Chất trên 100 g nhân gram chia 100]
+ C --> Q[HALF_UP hai chữ số]
+ K -->|Không| P[Giữ null]
+ Q --> S[Snapshot khi lưu]
+ P --> S

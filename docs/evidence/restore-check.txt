@@ -1,0 +1,7 @@
+migrations users meals items image-owners variants portions
+4	43	55	71	66	178	444
+4	43	55	71	66	178	444
+PASS matching backup restore counts
+tables 31
+PASS restored every upload, SHA256 and one-to-one owner paths, total 66
+PASS zero orphan images

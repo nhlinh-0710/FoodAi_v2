@@ -1,0 +1,1604 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FoodAI v2 — chỉ mục HTTP",
+    "description": "Phạm vi đường dẫn và bảo mật. Xem DTO Java cho schema chi tiết. Một số tài nguyên quản trị chỉ cho đọc.",
+    "version": "2.0.0"
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/admin/dashboard/summary": {
+      "get": {
+        "tags": [
+          "AdminDashboardController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminDashboardController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/dashboard/trends": {
+      "get": {
+        "tags": [
+          "AdminDashboardController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminDashboardController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/{resource}": {
+      "get": {
+        "tags": [
+          "AdminResourceController"
+        ],
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminResourceController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "AdminResourceController"
+        ],
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminResourceController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/{resource}/{id}": {
+      "get": {
+        "tags": [
+          "AdminResourceController"
+        ],
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminResourceController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "AdminResourceController"
+        ],
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminResourceController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "AdminResourceController"
+        ],
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminResourceController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/system-health": {
+      "get": {
+        "tags": [
+          "AdminSystemHealthController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminSystemHealthController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/dashboard/hitl-overview": {
+      "get": {
+        "tags": [
+          "AdminSystemHealthController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AdminSystemHealthController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/governance/sources": {
+      "get": {
+        "tags": [
+          "GovernanceController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của GovernanceController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/admin/governance/history": {
+      "get": {
+        "tags": [
+          "GovernanceController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của GovernanceController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": [
+          "AuthController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AuthController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password",
+                  "fullName"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  },
+                  "fullName": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": [
+          "AuthController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AuthController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        },
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "password": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/session/logout": {
+      "post": {
+        "tags": [
+          "SessionController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của SessionController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/chat/food-assistant": {
+      "post": {
+        "tags": [
+          "FoodChatController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodChatController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/audit-logs": {
+      "get": {
+        "tags": [
+          "AuditLogController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AuditLogController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/audit-logs/actions": {
+      "get": {
+        "tags": [
+          "AuditLogController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của AuditLogController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/diary/confirm": {
+      "post": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/diary/meals": {
+      "post": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/diary/meals/{mealId}": {
+      "get": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "mealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "mealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "mealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        }
+      }
+    },
+    "/api/v1/diary/daily": {
+      "get": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/diary/daily-summary": {
+      "get": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/diary/history": {
+      "get": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/diary/meals/{mealId}/items/{itemId}": {
+      "put": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "mealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "FoodDiaryController"
+        ],
+        "parameters": [
+          {
+            "name": "mealId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodDiaryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        }
+      }
+    },
+    "/api/v1/images/upload": {
+      "post": {
+        "tags": [
+          "FoodImageUploadController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodImageUploadController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/images/local/{filename}": {
+      "get": {
+        "tags": [
+          "FoodImageUploadController"
+        ],
+        "parameters": [
+          {
+            "name": "filename",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodImageUploadController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/images/health": {
+      "get": {
+        "tags": [
+          "FoodImageUploadController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodImageUploadController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/health": {
+      "get": {
+        "tags": [
+          "HealthController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của HealthController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        },
+        "security": []
+      }
+    },
+    "/api/v1/recognitions/sessions": {
+      "post": {
+        "tags": [
+          "RecognitionController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecognitionController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recognitions/{sessionId}": {
+      "get": {
+        "tags": [
+          "RecognitionController"
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecognitionController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recognitions/{sessionId}/items/{itemId}/review": {
+      "patch": {
+        "tags": [
+          "RecognitionController"
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "itemId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecognitionController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/kitchen": {
+      "get": {
+        "tags": [
+          "KitchenController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của KitchenController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "KitchenController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của KitchenController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/kitchen/{id}": {
+      "delete": {
+        "tags": [
+          "KitchenController"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "revision",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của KitchenController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/discovery/feed": {
+      "get": {
+        "tags": [
+          "DiscoveryController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của DiscoveryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/discovery/gacha": {
+      "post": {
+        "tags": [
+          "DiscoveryController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của DiscoveryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/discovery/places": {
+      "get": {
+        "tags": [
+          "DiscoveryController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của DiscoveryController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/foods/{foodId}/nutrition": {
+      "get": {
+        "tags": [
+          "FoodController"
+        ],
+        "parameters": [
+          {
+            "name": "foodId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/foods": {
+      "get": {
+        "tags": [
+          "FoodController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/foods/{foodId}/variants": {
+      "get": {
+        "tags": [
+          "FoodVariantController"
+        ],
+        "parameters": [
+          {
+            "name": "foodId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodVariantController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/foods/{foodId}/portions": {
+      "get": {
+        "tags": [
+          "FoodVariantController"
+        ],
+        "parameters": [
+          {
+            "name": "foodId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodVariantController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/food-variants/search": {
+      "get": {
+        "tags": [
+          "FoodVariantController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của FoodVariantController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/calculate": {
+      "post": {
+        "tags": [
+          "NutritionController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của NutritionController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/calculate-multiple": {
+      "post": {
+        "tags": [
+          "NutritionController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của NutritionController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/nutrition/preview": {
+      "post": {
+        "tags": [
+          "NutritionPreviewController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của NutritionPreviewController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/locations/search": {
+      "post": {
+        "tags": [
+          "LocationSearchController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của LocationSearchController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/locations/providers": {
+      "get": {
+        "tags": [
+          "LocationSearchController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của LocationSearchController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/places/nearby": {
+      "post": {
+        "tags": [
+          "PlacesController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của PlacesController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "tags": [
+          "UserController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của UserController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/me/profile": {
+      "patch": {
+        "tags": [
+          "UserController"
+        ],
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của UserController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        }
+      }
+    },
+    "/api/v1/me/settings": {
+      "patch": {
+        "tags": [
+          "UserController"
+        ],
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của UserController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        }
+      }
+    },
+    "/api/v1/me/goals/preview": {
+      "post": {
+        "tags": [
+          "UserController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của UserController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/me/goals": {
+      "put": {
+        "tags": [
+          "UserController"
+        ],
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của UserController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/cook-home/catalog": {
+      "get": {
+        "tags": [
+          "CookHomeController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của CookHomeController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/cook-home/menus": {
+      "post": {
+        "tags": [
+          "CookHomeController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của CookHomeController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/cook-home/dish": {
+      "post": {
+        "tags": [
+          "CookHomeController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của CookHomeController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/menus": {
+      "post": {
+        "tags": [
+          "RecommendationController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecommendationController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/chains": {
+      "get": {
+        "tags": [
+          "RecommendationController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecommendationController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/menus/compare-chains": {
+      "post": {
+        "tags": [
+          "RecommendationController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecommendationController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/next-meal": {
+      "post": {
+        "tags": [
+          "RecommendationController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecommendationController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/recommendations/eat-out": {
+      "post": {
+        "tags": [
+          "RecommendationController"
+        ],
+        "parameters": [],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của RecommendationController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          }
+        }
+      }
+    },
+    "/api/v1/me/workspace": {
+      "patch": {
+        "tags": [
+          "UserController"
+        ],
+        "parameters": [
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[0-9]+\"$"
+            },
+            "example": "\"0\"",
+            "description": "revision hiện tại của hồ sơ hoặc bữa, trong nháy kép."
+          }
+        ],
+        "responses": {
+          "2XX": {
+            "description": "Thành công. DTO của UserController"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md và mã HTTP."
+          },
+          "428": {
+            "description": "Thiếu điều kiện phiên bản"
+          },
+          "409": {
+            "description": "Bản ghi đã thay đổi. Đọc lại trước khi sửa."
+          },
+          "400": {
+            "description": "Dữ liệu hoặc phiên bản không hợp lệ"
+          }
+        },
+        "summary": "Cập nhật đồng thời hồ sơ và thiết lập trong một giao dịch",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "profile",
+                  "settings"
+                ],
+                "properties": {
+                  "profile": {
+                    "type": "object"
+                  },
+                  "settings": {
+                    "type": "object",
+                    "properties": {
+                      "timezoneName": {
+                        "type": "string",
+                        "example": "Asia/Ho_Chi_Minh"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

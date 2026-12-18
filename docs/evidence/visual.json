@@ -1,0 +1,1630 @@
+{
+ "log": [
+  {
+   "file": "login-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 326
+  },
+  {
+   "file": "login-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 326
+  },
+  {
+   "file": "login-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 326
+  },
+  {
+   "file": "login-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 326
+  },
+  {
+   "file": "login-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 326
+  },
+  {
+   "file": "login-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 326
+  },
+  {
+   "file": "login-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 326
+  },
+  {
+   "file": "home-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 323
+  },
+  {
+   "file": "home-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 323
+  },
+  {
+   "file": "home-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 323
+  },
+  {
+   "file": "home-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 323
+  },
+  {
+   "file": "home-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 323
+  },
+  {
+   "file": "home-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 323
+  },
+  {
+   "file": "home-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 323
+  },
+  {
+   "file": "nhat-ky-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 168
+  },
+  {
+   "file": "nhat-ky-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 168
+  },
+  {
+   "file": "nhat-ky-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 168
+  },
+  {
+   "file": "nhat-ky-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 168
+  },
+  {
+   "file": "nhat-ky-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 168
+  },
+  {
+   "file": "nhat-ky-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 168
+  },
+  {
+   "file": "nhat-ky-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 168
+  },
+  {
+   "file": "quet-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "quet-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "quet-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "quet-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "quet-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "quet-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "quet-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "ho-so-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 981
+  },
+  {
+   "file": "ho-so-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 981
+  },
+  {
+   "file": "ho-so-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 981
+  },
+  {
+   "file": "ho-so-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 981
+  },
+  {
+   "file": "ho-so-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 981
+  },
+  {
+   "file": "ho-so-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 981
+  },
+  {
+   "file": "ho-so-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 981
+  },
+  {
+   "file": "muc-tieu-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 893
+  },
+  {
+   "file": "muc-tieu-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 893
+  },
+  {
+   "file": "muc-tieu-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 893
+  },
+  {
+   "file": "muc-tieu-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 893
+  },
+  {
+   "file": "muc-tieu-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 893
+  },
+  {
+   "file": "muc-tieu-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 893
+  },
+  {
+   "file": "muc-tieu-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 893
+  },
+  {
+   "file": "goi-y-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 789
+  },
+  {
+   "file": "goi-y-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 789
+  },
+  {
+   "file": "goi-y-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 789
+  },
+  {
+   "file": "goi-y-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 789
+  },
+  {
+   "file": "goi-y-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 789
+  },
+  {
+   "file": "goi-y-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 789
+  },
+  {
+   "file": "goi-y-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 789
+  },
+  {
+   "file": "an-ngoai-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1056
+  },
+  {
+   "file": "an-ngoai-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1056
+  },
+  {
+   "file": "an-ngoai-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1056
+  },
+  {
+   "file": "an-ngoai-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1056
+  },
+  {
+   "file": "an-ngoai-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1056
+  },
+  {
+   "file": "an-ngoai-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1056
+  },
+  {
+   "file": "an-ngoai-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1056
+  },
+  {
+   "file": "nau-an-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 875
+  },
+  {
+   "file": "nau-an-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 875
+  },
+  {
+   "file": "nau-an-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 875
+  },
+  {
+   "file": "nau-an-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 875
+  },
+  {
+   "file": "nau-an-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 875
+  },
+  {
+   "file": "nau-an-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 875
+  },
+  {
+   "file": "nau-an-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 875
+  },
+  {
+   "file": "nau-an_id_1-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 926
+  },
+  {
+   "file": "nau-an_id_1-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 926
+  },
+  {
+   "file": "nau-an_id_1-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 926
+  },
+  {
+   "file": "nau-an_id_1-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 926
+  },
+  {
+   "file": "nau-an_id_1-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 926
+  },
+  {
+   "file": "nau-an_id_1-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 926
+  },
+  {
+   "file": "nau-an_id_1-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 926
+  },
+  {
+   "file": "mua-sam-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 923
+  },
+  {
+   "file": "mua-sam-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 923
+  },
+  {
+   "file": "mua-sam-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 923
+  },
+  {
+   "file": "mua-sam-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 923
+  },
+  {
+   "file": "mua-sam-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 923
+  },
+  {
+   "file": "mua-sam-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 923
+  },
+  {
+   "file": "mua-sam-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 923
+  },
+  {
+   "file": "kham-pha-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 985
+  },
+  {
+   "file": "kham-pha-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 985
+  },
+  {
+   "file": "kham-pha-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 985
+  },
+  {
+   "file": "kham-pha-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 985
+  },
+  {
+   "file": "kham-pha-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 985
+  },
+  {
+   "file": "kham-pha-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 985
+  },
+  {
+   "file": "kham-pha-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 985
+  },
+  {
+   "file": "gacha-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 888
+  },
+  {
+   "file": "gacha-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 888
+  },
+  {
+   "file": "gacha-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 888
+  },
+  {
+   "file": "gacha-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 888
+  },
+  {
+   "file": "gacha-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 888
+  },
+  {
+   "file": "gacha-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 888
+  },
+  {
+   "file": "gacha-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 888
+  },
+  {
+   "file": "ban-do-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 880
+  },
+  {
+   "file": "ban-do-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 880
+  },
+  {
+   "file": "ban-do-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 880
+  },
+  {
+   "file": "ban-do-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 880
+  },
+  {
+   "file": "ban-do-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 880
+  },
+  {
+   "file": "ban-do-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 880
+  },
+  {
+   "file": "ban-do-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 880
+  },
+  {
+   "file": "tro-ly-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1194
+  },
+  {
+   "file": "tro-ly-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1194
+  },
+  {
+   "file": "tro-ly-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1194
+  },
+  {
+   "file": "tro-ly-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1194
+  },
+  {
+   "file": "tro-ly-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1194
+  },
+  {
+   "file": "tro-ly-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1194
+  },
+  {
+   "file": "tro-ly-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1194
+  },
+  {
+   "file": "admin-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 768
+  },
+  {
+   "file": "admin-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 768
+  },
+  {
+   "file": "admin-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 768
+  },
+  {
+   "file": "admin-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 768
+  },
+  {
+   "file": "admin-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 768
+  },
+  {
+   "file": "admin-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 768
+  },
+  {
+   "file": "admin-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 768
+  },
+  {
+   "file": "admin_users-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_users-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_users-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_users-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_users-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_users-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_users-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_foods-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 625
+  },
+  {
+   "file": "admin_foods-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 625
+  },
+  {
+   "file": "admin_foods-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 625
+  },
+  {
+   "file": "admin_foods-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 625
+  },
+  {
+   "file": "admin_foods-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 625
+  },
+  {
+   "file": "admin_foods-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 625
+  },
+  {
+   "file": "admin_foods-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 625
+  },
+  {
+   "file": "admin_variants-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_variants-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_variants-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_variants-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_variants-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_variants-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_variants-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 446
+  },
+  {
+   "file": "admin_portions-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 929
+  },
+  {
+   "file": "admin_portions-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 929
+  },
+  {
+   "file": "admin_portions-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 929
+  },
+  {
+   "file": "admin_portions-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 929
+  },
+  {
+   "file": "admin_portions-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 929
+  },
+  {
+   "file": "admin_portions-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 929
+  },
+  {
+   "file": "admin_portions-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 929
+  },
+  {
+   "file": "admin_recipes-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1005
+  },
+  {
+   "file": "admin_recipes-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1005
+  },
+  {
+   "file": "admin_recipes-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1005
+  },
+  {
+   "file": "admin_recipes-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1005
+  },
+  {
+   "file": "admin_recipes-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1005
+  },
+  {
+   "file": "admin_recipes-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1005
+  },
+  {
+   "file": "admin_recipes-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 1005
+  },
+  {
+   "file": "admin_prices-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 872
+  },
+  {
+   "file": "admin_prices-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 872
+  },
+  {
+   "file": "admin_prices-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 872
+  },
+  {
+   "file": "admin_prices-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 872
+  },
+  {
+   "file": "admin_prices-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 872
+  },
+  {
+   "file": "admin_prices-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 872
+  },
+  {
+   "file": "admin_prices-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 872
+  },
+  {
+   "file": "admin_sources-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 891
+  },
+  {
+   "file": "admin_sources-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 891
+  },
+  {
+   "file": "admin_sources-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 891
+  },
+  {
+   "file": "admin_sources-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 891
+  },
+  {
+   "file": "admin_sources-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 891
+  },
+  {
+   "file": "admin_sources-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 891
+  },
+  {
+   "file": "admin_sources-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 891
+  },
+  {
+   "file": "admin_quality-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 434
+  },
+  {
+   "file": "admin_quality-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 434
+  },
+  {
+   "file": "admin_quality-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 434
+  },
+  {
+   "file": "admin_quality-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 434
+  },
+  {
+   "file": "admin_quality-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 434
+  },
+  {
+   "file": "admin_quality-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 434
+  },
+  {
+   "file": "admin_quality-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 434
+  },
+  {
+   "file": "admin_locations-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 889
+  },
+  {
+   "file": "admin_locations-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 889
+  },
+  {
+   "file": "admin_locations-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 889
+  },
+  {
+   "file": "admin_locations-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 889
+  },
+  {
+   "file": "admin_locations-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 889
+  },
+  {
+   "file": "admin_locations-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 889
+  },
+  {
+   "file": "admin_locations-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 889
+  },
+  {
+   "file": "admin_recognition-feedback-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "admin_recognition-feedback-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "admin_recognition-feedback-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "admin_recognition-feedback-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "admin_recognition-feedback-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "admin_recognition-feedback-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "admin_recognition-feedback-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 905
+  },
+  {
+   "file": "admin_audit-logs-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 871
+  },
+  {
+   "file": "admin_audit-logs-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 871
+  },
+  {
+   "file": "admin_audit-logs-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 871
+  },
+  {
+   "file": "admin_audit-logs-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 871
+  },
+  {
+   "file": "admin_audit-logs-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 871
+  },
+  {
+   "file": "admin_audit-logs-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 871
+  },
+  {
+   "file": "admin_audit-logs-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 871
+  },
+  {
+   "file": "admin_history-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 886
+  },
+  {
+   "file": "admin_history-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 886
+  },
+  {
+   "file": "admin_history-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 886
+  },
+  {
+   "file": "admin_history-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 886
+  },
+  {
+   "file": "admin_history-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 886
+  },
+  {
+   "file": "admin_history-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 886
+  },
+  {
+   "file": "admin_history-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 886
+  },
+  {
+   "file": "admin_system-health-1440.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 442
+  },
+  {
+   "file": "admin_system-health-390.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 442
+  },
+  {
+   "file": "admin_system-health-1920.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 442
+  },
+  {
+   "file": "admin_system-health-1366.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 442
+  },
+  {
+   "file": "admin_system-health-1024.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 442
+  },
+  {
+   "file": "admin_system-health-768.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 442
+  },
+  {
+   "file": "admin_system-health-360.jpg",
+   "over": 0,
+   "broken": 0,
+   "errors": 0,
+   "nav": true,
+   "ms": 442
+  }
+ ],
+ "errors": [],
+ "violations": []
+}

@@ -1,0 +1,47 @@
+{
+  "id": "foodai-yolov8-v1",
+  "source": "https://github.com/MinhHwy/foodAI/tree/v1.0.0",
+  "commit": "afbb7338fc6d2817730a5ec12d12007ea28ef205",
+  "weights": "apps/ai-service/models/foodai-yolov8-seg-v1.pt",
+  "size": 23871988,
+  "sha256": "4fe690e1116e20e9f3b29f83209c9c775f16dbacec1a9bf85733ea2ffa5ed46d",
+  "task": "segment",
+  "labels": {
+    "0": "banh_bao",
+    "1": "banh_can",
+    "2": "banh_cuon",
+    "3": "banh_khot",
+    "4": "banh_mi",
+    "5": "banh_xeo",
+    "6": "bun_bo",
+    "7": "bun_cha",
+    "8": "ca_chien",
+    "9": "chao_long",
+    "10": "com_ga",
+    "11": "com_tam",
+    "12": "ga_nuong",
+    "13": "ga_ran",
+    "14": "goi_cuon",
+    "15": "mi_quang",
+    "16": "nem_nuong",
+    "17": "pho_bo",
+    "18": "thit_kho_trung",
+    "19": "xoi_man"
+  },
+  "threshold": 0.25,
+  "source_metrics_only": {
+    "box": {
+      "precision": 0.63502,
+      "recall": 0.53088,
+      "map50": 0.57608,
+      "map50_95": 0.39781
+    },
+    "mask": {
+      "precision": 0.51879,
+      "recall": 0.42464,
+      "map50": 0.45015,
+      "map50_95": 0.26776
+    }
+  },
+  "held_out_validation": null
+}
