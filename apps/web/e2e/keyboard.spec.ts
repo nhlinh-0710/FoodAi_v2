@@ -68,7 +68,7 @@ test("User and Admin navigation: Tab, reverse Tab, focus boundaries, ESC and Ent
       await expect(nav).toBeVisible();
       const links = nav.getByRole("link");
       const count = await links.count();
-      expect(count).toBeGreaterThanOrEqual(admin ? 14 : 11);
+      expect(count).toBeGreaterThanOrEqual(admin ? 15 : 11);
       if (dir && mobile)
         await page.screenshot({
           path: resolve(dir, (admin ? "admin-" : "user-") + width + ".jpg"),

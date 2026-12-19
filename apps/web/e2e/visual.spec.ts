@@ -38,6 +38,7 @@ const groups = [
       "recipes",
       "prices",
       "sources",
+      "reviews",
       "quality",
       "locations",
       "recognition-feedback",

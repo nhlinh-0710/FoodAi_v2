@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { request, refresh, useData, quality, number } from "./api";
 import { ErrorBox, Loading, Empty, Modal, useSubmit } from "./ui";
+import { Propose, Reviews, ReviewNotice } from "./reviews";
 type Row = Record<string, unknown> & { id: number; version?: string };
 type Page = { items: Row[]; totalPages: number; totalElements: number };
 const labels: Record<string, string> = {
@@ -52,6 +53,9 @@ const labels: Record<string, string> = {
   revision: "Phiên bản",
   ingredientCount: "Nguyên liệu",
   priceType: "Loại giá",
+  lower: "Thấp nhất (đ)",
+  upper: "Cao nhất (đ)",
+  reference: "Tham khảo (đ)",
   region: "Khu vực",
   catalogStatus: "Xuất bản",
   providerType: "Nhà cung cấp",
@@ -70,7 +74,7 @@ const columns: Record<string, string[]> = {
   variants: ["nameVi", "foodNameVi", "dataQuality", "caloriesKcal"],
   portions: ["labelVi", "foodNameVi", "variantNameVi", "grams"],
   recipes: ["title", "servings", "ingredientCount", "status"],
-  prices: ["nameVi", "priceType", "region"],
+  prices: ["nameVi", "priceType", "lower", "upper", "unit"],
   locations: ["name", "providerType", "status"],
   sources: ["nameVi", "dataQuality", "verificationStatus"],
   quality: ["nameVi", "nutritionStatus", "dataQuality"],
@@ -128,6 +132,8 @@ const names: Record<string, string> = {
   portions: "khẩu phần",
 };
 const translate: Record<string, string> = {
+  COOK_HOME_INGREDIENT: "Nguyên liệu",
+  EAT_OUT_DISH: "Ăn ngoài",
   DRAFT: "Bản nháp",
   PUBLISHED: "Đã xuất bản",
   ARCHIVED: "Đã lưu trữ",
@@ -670,6 +676,9 @@ function Health() {
   );
 }
 function Table({ section }: { section: string }) {
+  const reviewable = ["recipes", "prices", "sources"].includes(section);
+  const [proposing, propose] = useState<number>(),
+    [sent, receipt] = useState<number>();
   const [query, set] = useState(""),
     [page, go] = useState(0),
     [row, select] = useState<Row>(),
@@ -725,6 +734,17 @@ function Table({ section }: { section: string }) {
         );
   return (
     <section className="panel flow">
+      {reviewable && <ReviewNotice id={sent} />}
+      {proposing && (
+        <Propose
+          section={section}
+          id={proposing}
+          close={(id) => {
+            propose(undefined);
+            if (id) receipt(id);
+          }}
+        />
+      )}
       {adding && <CreateRecord section={section} close={() => add(false)} />}
       <div className="toolbar">
         {names[section] && (
@@ -799,17 +819,32 @@ function Table({ section }: { section: string }) {
                     <td key={k} data-label={labels[k] || k}>
                       {k === "dataQuality"
                         ? quality(String(r[k]))
-                        : display(r[k])}
+                        : k === "priceType"
+                          ? translate[String(r[k])] || display(r[k])
+                          : k === "lower" || k === "upper"
+                            ? number(r[k] as number)
+                            : display(r[k])}
                     </td>
                   ))}
                   <td data-label="Chi tiết">
-                    <button
-                      className="icon"
-                      aria-label={"Xem #" + r.id}
-                      onClick={() => select(r)}
-                    >
-                      <ChevronRight />
-                    </button>
+                    <div className="row reviewActions">
+                      {reviewable && (
+                        <button
+                          className="subtle"
+                          aria-label={"Đề xuất sửa #" + r.id}
+                          onClick={() => propose(r.id)}
+                        >
+                          Đề xuất
+                        </button>
+                      )}
+                      <button
+                        className="icon"
+                        aria-label={"Xem #" + r.id}
+                        onClick={() => select(r)}
+                      >
+                        <ChevronRight />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -844,6 +879,7 @@ function Table({ section }: { section: string }) {
 }
 export default function Admin() {
   const { section } = useParams();
+  if (section === "reviews") return <Reviews />;
   return !section ? (
     <Overview />
   ) : section === "system-health" ? (

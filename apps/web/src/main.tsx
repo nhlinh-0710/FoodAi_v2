@@ -39,6 +39,7 @@ import {
   Coins,
   Activity,
   ClipboardList,
+  FileCheck2,
   History,
   MessagesSquare,
   Leaf,
@@ -107,6 +108,7 @@ const adminNav = [
   [
     "Dữ liệu",
     [
+      ["admin/reviews", "Xét duyệt thay đổi", FileCheck2],
       ["admin/sources", "Nguồn dinh dưỡng", Leaf],
       ["admin/quality", "Chất lượng", ChartNoAxesColumn],
       ["admin/recognition-feedback", "Phản hồi AI", MessagesSquare],

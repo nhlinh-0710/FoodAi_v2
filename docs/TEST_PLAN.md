@@ -45,7 +45,8 @@ python3 tests/integration/nutrition.py
 python3 tests/integration/gacha.py
 python3 tests/integration/workspace.py
 python3 tests/integration/recommendations.py
-(cd apps/web && npx playwright test workspace.spec.ts governance.spec.ts visual.spec.ts states.spec.ts keyboard.spec.ts --reporter=list)
+python3 tests/integration/reviews.py
+(cd apps/web && npx playwright test workspace.spec.ts governance.spec.ts visual.spec.ts states.spec.ts keyboard.spec.ts reviews.spec.ts --reporter=list)
 (cd apps/web && npx playwright test location.spec.ts resilience.spec.ts --reporter=list)
 ```
 
