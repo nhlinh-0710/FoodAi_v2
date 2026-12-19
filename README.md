@@ -1,5 +1,7 @@
 # FoodAI 2.0
 
+**Tiếp quản dự án** · [Đọc hướng dẫn bàn giao, phần còn thiếu và nhật ký mới nhất](BAN_GIAO.md).
+
 Nhận diện món Việt, xác nhận khẩu phần, ghi nhật ký dinh dưỡng và lập kế hoạch bữa ăn. Bản bàn giao kỹ thuật cho môi trường cục bộ. **FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS**. Đọc [báo cáo bàn giao](reports/FOODAI_V2_FINAL_MASTER_REPORT.md) và [các gate](reports/RELEASE_READINESS_CHECKLIST.md) trước khi sử dụng với dữ liệu thật.
 
 ![Tổng quan trên trình duyệt](docs/evidence/ui/home-1440.jpg)
