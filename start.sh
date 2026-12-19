@@ -23,7 +23,7 @@ if [[ ! -f .env ]]; then
 fi
 compose config -q
 if (echo >"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
-  [[ "$(compose port frontend 80 2>/dev/null || true)" == "127.0.0.1:$port" ]] || fail "Port $port is busy. Change FOODAI_HTTP_PORT in .env."
+  [[ "$(compose port frontend 8080 2>/dev/null || true)" == "127.0.0.1:$port" ]] || fail "Port $port is busy. Change FOODAI_HTTP_PORT in .env."
 fi
 compose up --build --wait --wait-timeout 360 -d || { compose ps -a; fail 'See docs/TROUBLESHOOTING.md and docker compose logs --tail 80'; }
 echo "FoodAI 2.0   http://127.0.0.1:$port"

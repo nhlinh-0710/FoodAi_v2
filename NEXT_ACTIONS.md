@@ -29,3 +29,5 @@
 - **N** Ưu tiên cài ZIP trên máy trống đủ dung lượng, rà quyền dữ liệu, kiểm thử và hoàn thiện Admin, đồng bộ, bảo mật cùng các gate còn thiếu.
 
 - **R2** Ưu tiên giải quyết cảnh báo bảo mật, xác nhận máy đủ dung lượng, cài mới và rebuild từ ZIP. Hoàn thiện quản trị giá, công thức, nguồn và đối chiếu Capstone, Windows, pilot. Chỉ triển khai công khai khi được phê duyệt.
+
+- **R3** Đối chiếu CI dựng sạch, bảo toàn dữ liệu. Kiểm tra lại đề xuất giá, trạng thái nguồn bản đồ và phần duyệt nguồn.

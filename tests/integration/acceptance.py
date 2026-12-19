@@ -1,5 +1,5 @@
 """Create throwaway test identities on a NEW, private CI stack. Never use in production."""
-import os,subprocess,secrets
+import os,subprocess,secrets,time
 from pathlib import Path
 import httpx
 root=Path(__file__).resolve().parents[2]
@@ -22,5 +22,8 @@ run('python3','tests/integration/nutrition.py')
 run("python3","tests/integration/gacha.py")
 run("python3","tests/integration/recommendations.py")
 run("python3","tests/integration/workspace.py")
+# All tests share one loopback address. Replenish Nginx's 12/minute login budget between batches.
+time.sleep(35)
 run("python3","tests/integration/reviews.py")
+time.sleep(65)
 run('npx','playwright','test','workspace.spec.ts','visual.spec.ts','governance.spec.ts','states.spec.ts','keyboard.spec.ts','reviews.spec.ts','--reporter=list',cwd=root/'apps/web')

@@ -29,3 +29,5 @@
 - **N** Giữ riêng kiểm thử cài mới, gate production và kết quả đánh giá nguồn. Kiểm chứng Gacha toàn chu kỳ trước bàn giao.
 
 - **R2** Giữ phiên bản khi mở biểu mẫu, so sánh trong giao dịch và dùng khóa UUID cho cả hai đường tạo bữa. Chỉ cho xóa bản tự tạo đủ điều kiện, dữ liệu tham chiếu theo phiên bản vẫn chỉ đọc.
+
+- **R3** Lưu thay đổi có phê duyệt trong MySQL. Dùng bản Ultralytics headless cùng phiên bản, giữ checkpoint gốc.

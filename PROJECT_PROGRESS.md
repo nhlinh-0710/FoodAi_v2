@@ -29,3 +29,5 @@
 - **N** Hoàn thiện 17 tài liệu cốt lõi, 14 sơ đồ, 13 báo cáo và bằng chứng. FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS.
 
 - **R2** G10, G11, G12, G19, G21, G22 đã có bằng chứng. 23/30 gate và 35/36 AT đạt. Đọc reports/RELEASE_READINESS_CHECKLIST.md.
+
+- **R3** Thêm V5, đề xuất và xét duyệt danh mục, giao diện hai Admin và kiểm thử. Nâng runtime AI CPU, sửa CI.

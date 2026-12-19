@@ -29,3 +29,5 @@
 - **N** Đã khắc phục nhầm egg với eggplant. Thiếu các điều kiện ở reports/REMAINING_LIMITATIONS.md. Cài sạch và phát hành bị chặn.
 
 - **R2** Đã sửa ghi đè, cache danh mục, form ẩn và điều hướng bàn phím. Đã xử lý proxy QA cũ, quyền tệp V4 và bảng ký hiệu JDK cục bộ. Còn cảnh báo torch, tên gói OpenCV, bộ pilot Overture, cài sạch và đối chiếu máy gốc.
+
+- **R3** G16 còn thiếu nghiệp vụ. G20 còn cần quét image. Chờ xác nhận CI và thử Windows.

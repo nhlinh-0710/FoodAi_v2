@@ -29,3 +29,5 @@
 - **N** 593 JUnit, 13 Vitest, 14 AI, 16 catalog, 5 ca Playwright đạt. Kiểm chứng 4 vòng Gacha qua HTTP. 32/36 AT và 17/30 gate đạt.
 
 - **R2** 594 JUnit chọn lọc đạt cả hai lượt. Ca pilot riêng lỗi tệp ngoài kho. Đạt 13 Vitest, 14 AI, 16 catalog, 8 Playwright. Kiểm tra 72 lượt axe, 175 lượt liên kết bàn phím. SQL và 66 ảnh khôi phục riêng khớp.
+
+- **R3** 594 JUnit, 13 Vitest, 7 ca Chromium, 14 unit AI, 9 ảnh khớp R2 và OSV 151 gói. Xem docs/evidence.

@@ -1,0 +1,9 @@
+{"file": "banh-xeo.png", "instances": [["banh_xeo", 0.4227, true]], "matches_r2": true}
+{"file": "black.png", "instances": [], "matches_r2": true}
+{"file": "blank.png", "instances": [], "matches_r2": true}
+{"file": "com-tam.png", "instances": [], "matches_r2": true}
+{"file": "family-table.png", "instances": [], "matches_r2": true}
+{"file": "gray.png", "instances": [], "matches_r2": true}
+{"file": "mixed.png", "instances": [["ca_chien", 0.5758, true], ["pho_bo", 0.5417, true]], "matches_r2": true}
+{"file": "pho.png", "instances": [["pho_bo", 0.614, true]], "matches_r2": true}
+{"file": "same-class.png", "instances": [["pho_bo", 0.5346, true], ["pho_bo", 0.5243, true]], "matches_r2": true}

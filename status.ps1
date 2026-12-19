@@ -1,3 +1,3 @@
 . "$PSScriptRoot/scripts/common.ps1"
 Invoke-FoodCompose ps -a
-Invoke-FoodCompose port frontend 80
+Invoke-FoodCompose port frontend 8080

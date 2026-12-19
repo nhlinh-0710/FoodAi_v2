@@ -29,3 +29,5 @@
 - **N** Bắt đầu ở reports/FOODAI_V2_FINAL_MASTER_REPORT.md. Dùng trạng thái N cho kết quả cuối. Cụm Cloud dùng override QA riêng.
 
 - **R2** Cụm QA V4 ở 127.0.0.1 cổng 8092. Dùng cặp web và backend mới cùng lúc. Còn G02, G16, G20, G25, G26, G29, G30. Xem báo cáo R2 thay cho kết luận các phase trước.
+
+- **R3** Đọc BAN_GIAO.md. Xem GitHub Actions event push ở HEAD. Cập nhật đồng bộ image và cấu hình Nginx.

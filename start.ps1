@@ -15,7 +15,7 @@ Invoke-FoodCompose config -q
 $busy=[Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | Where-Object Port -eq $port
 if ($busy) {
     $own=Invoke-FoodCompose ps --status running --services
-    if ('frontend' -notin $own -or (Invoke-FoodCompose port frontend 80) -ne "127.0.0.1:$port") { throw "Port $port is busy. Change FOODAI_HTTP_PORT in .env." }
+    if ('frontend' -notin $own -or (Invoke-FoodCompose port frontend 8080) -ne "127.0.0.1:$port") { throw "Port $port is busy. Change FOODAI_HTTP_PORT in .env." }
 }
 Invoke-FoodCompose up --build --wait --wait-timeout 360 -d
 Write-Output "FoodAI 2.0   http://127.0.0.1:$port"
