@@ -1,5 +1,14 @@
 # Nghiệm thu bảo mật
 
+**G20 chưa đạt.** Ở mốc 9cd3489, Trivy ghi nhận 357 kết quả HIGH và 3 CRITICAL trên bốn image. Đây là số cặp cảnh báo và gói theo image, có thể trùng mã CVE. Xem [báo cáo image](../docs/evidence/images-r3.txt) và [CI Linux](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231). Bước Trivy kiểm tra mã nguồn, cấu hình và bí mật độc lập với báo cáo lỗ hổng image. Image dùng cho phát hành phải được quét lại ngay trước khi dùng.
+
+- Đã xử lý DS-0002. Nginx dùng tài khoản nginx, lắng nghe 8080 nội bộ. Máy chủ chỉ mở 127.0.0.1 trên cổng 8092 theo mặc định. CI kiểm tra UID khác 0.
+- PyTorch 2.16.0+cpu, torchvision 0.29.1+cpu và Ultralytics headless 8.4.234 qua pip check, unit và [hồi quy 9 ảnh](../docs/evidence/ai-parity-r3.jsonl). npm audit trả 0. [OSV](../docs/evidence/osv-r3.json) không có mã khớp trong 96 gói Maven và 55 gói Python của môi trường thử R3. Kết quả này không bao phủ hệ điều hành.
+- Gitleaks trên ZIP của [9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/commit/9cd34899575d7f78213b24630e16aab25a7a04c0) báo [222 kết quả](../docs/evidence/secret-review-r3.json). Đã đối chiếu 220 tên trường vitamin và 2 chuỗi thử. Không còn mục chưa phân loại. Dữ liệu đăng nhập QA, SQL, .env và volume nằm ngoài ZIP.
+- V5 kiểm tra Admin, phiên bản và khóa gửi lại. [Kịch bản kiểm thử](../docs/evidence/reviews-r3.txt) ghi nhận chỉ một quyết định thành công khi duyệt đồng thời. Chỉnh riêng trích dẫn nguồn qua PATCH bị chặn. Thay trọn bộ số liệu có quyền ghi riêng, cần tiếp tục đánh giá quyền nhập dữ liệu.
+
+## Bằng chứng lịch sử R2
+
 **G20 NOT_VERIFIED.** Đã kiểm tra các ranh giới quan trọng trên môi trường cục bộ. Chưa có kết quả quét CVE đầy đủ với image thực tế, đánh giá độc lập hoặc triển khai HTTPS công khai.
 
 | Trường hợp | Hành vi ghi nhận |

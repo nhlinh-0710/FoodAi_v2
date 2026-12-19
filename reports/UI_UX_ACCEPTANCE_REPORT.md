@@ -1,4 +1,8 @@
-# Nghiệm thu giao diện
+# Giao diện và khả năng truy cập
+
+R3 bổ sung màn hình Xét duyệt thay đổi, biểu mẫu đề xuất và xác nhận hai bước. [kiểm thử R3](../docs/evidence/regression-r3.txt) ghi nhận 210 ảnh chính trên 7 kích thước, không có lỗi tràn trang, ảnh hỏng hoặc vi phạm axe trong nhóm WCAG 2.0/2.1 A và AA được chọn. Thêm 42 ảnh trạng thái, 12 lượt axe cho trạng thái và 3 lượt cho các hộp thoại trong [kiểm thử xét duyệt](../docs/evidence/reviews-r3.txt). Đã thử điều hướng 11 liên kết User và 15 liên kết Admin bằng bàn phím. Không công khai ảnh mới chứa định danh QA. Vẫn cần thử trình đọc màn hình trên thiết bị thật.
+
+## Bằng chứng lịch sử R2
 
 Cấu trúc mới có vùng thao tác hằng ngày, tiến trình dinh dưỡng, ảnh món, giao diện quét với từng vùng xác nhận và khu quản trị thiên về tra cứu. Tham khảo ba hình người dùng cung cấp cho cách tổ chức thông tin. Sử dụng giao diện tiếng Việt, màu xanh, nền sáng, ảnh có ghi nguồn, điều hướng và biểu mẫu theo vai trò.
 

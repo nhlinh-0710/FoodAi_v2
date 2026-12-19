@@ -33,3 +33,5 @@
 - **R3** G16 còn thiếu nghiệp vụ. G20 còn cần quét image. Chờ xác nhận CI và thử Windows.
 
 - **R3.1** HTTP 429 khi tải POM, cờ start --wait không hỗ trợ, proxy QA đổi IP. Đã sửa và thêm kiểm tra.
+
+- **R3.2** Trivy trên 9cd3489 báo 357 HIGH và 3 CRITICAL theo gói và image. G20 BLOCKED.

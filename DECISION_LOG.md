@@ -33,3 +33,5 @@
 - **R3** Lưu thay đổi có phê duyệt trong MySQL. Dùng bản Ultralytics headless cùng phiên bản, giữ checkpoint gốc.
 
 - **R3.1** Giữ xác minh ở từng lớp. Dùng archive từ Git thay vì đóng gói thư mục chạy.
+
+- **R3.2** Cập nhật gói trong image mới, giữ MySQL 8.0.46. Chỉ dùng mysql CLI, mysqldump và server.

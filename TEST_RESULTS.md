@@ -33,3 +33,5 @@
 - **R3** 594 JUnit, 13 Vitest, 7 ca Chromium, 14 unit AI, 9 ảnh khớp R2 và OSV 151 gói. Xem docs/evidence.
 
 - **R3.1** 598 JUnit, 16 test dữ liệu, 13 Vitest, 10 ca Chromium, 6 tập API, 83 ảnh và 7 bảng khớp sau khởi động lại.
+
+- **R3.2** Cài mới từ ZIP, suy luận thật, 8 ca Chromium trong CI, stop/start, restart, tạo lại container đều đạt ở 9cd3489. Đã thử khôi phục riêng V5.

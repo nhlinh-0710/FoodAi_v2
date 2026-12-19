@@ -70,3 +70,11 @@ python3 tests/security/dependencies.py apps/backend/target/*.jar "$HOME/.m2/repo
 ```
 
 Xem thêm [kết quả](../reports/FULL_TEST_EVIDENCE_REPORT.md), [kiểm tra bản sao](evidence/restore-check.txt) và [mức độ sẵn sàng](../reports/RELEASE_READINESS_CHECKLIST.md).
+
+## R3 và quy trình tiếp quản
+
+1. Xem `BAN_GIAO.md`, chọn đúng SHA và xem workflow sự kiện push theo SHA đó. Thử Admin với hai tài khoản riêng trong DB kiểm thử. Không chạy trên tài khoản thật.
+2. Tạo ZIP từ HEAD bằng `bash scripts/release-archive.sh ../goi-r3` sau khi tạo thư mục trống đó. Chạy `sha256sum -c FoodAI-v2.zip.sha256` trong thư mục chứa ZIP. Giữ commit cùng SHA-256 trong biên bản. Giải nén sang thư mục riêng rồi dùng lệnh trong README. Đóng gói cần Git, unzip và sha256sum trên Linux. Chạy sản phẩm từ gói đã giải nén chỉ cần Docker và launcher tương ứng.
+3. Lần đầu cần không có tài khoản, Flyway thành công đủ 5 migration và 4 dịch vụ healthy. UID trong frontend phải khác 0. Chạy `docker compose exec -T ai-service python -m pip check`, rồi thực hiện các bước API, trình duyệt và AI ở trên. Nginx giới hạn đăng nhập theo địa chỉ, `acceptance.py` chủ động giãn các nhóm kiểm thử.
+4. `tests/integration/persistence.sh` dùng riêng cho runner CI có dữ liệu QA. Phải khớp số hàng và mã băm sau stop/start, restart backend và rebuild có tạo lại container. Việc chạy thủ công ở máy khác cần sao lưu trước và thực hiện trên môi trường QA tách biệt.
+5. Tại gốc bản cài đã build, dùng Trivy và `python3 tests/security/images.py` để xem các cảnh báo HIGH, CRITICAL theo gói và phiên bản. Đối chiếu cả kết quả quét mã nguồn, thư viện và cấu hình triển khai. Duy trì trạng thái chưa đủ điều kiện phát hành nếu còn phát hiện cần xử lý.

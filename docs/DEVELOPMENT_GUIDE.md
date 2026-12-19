@@ -13,7 +13,7 @@ Frontend nhanh dùng `npm run dev` trong apps/web sau khi cụm đã hoạt đ�
 
 ## Thay đổi có thể kiểm chứng
 
-1. Thêm migration V4 trở đi, không sửa file đã áp dụng. Luôn thử trên DB v2 trống và bản nâng cấp riêng. Tài khoản runtime không có DDL.
+1. Đã có V1 đến V5. Thêm migration tiếp theo từ V6, không sửa tệp đã áp dụng. Luôn thử trên DB v2 trống và bản nâng cấp riêng. Tài khoản runtime không có DDL.
 2. Cập nhật DTO và service, test quyền sở hữu, rollback, replay và xung đột. Chỉ dùng field nằm trong allowlist. Hợp đồng giao diện nằm trong api.ts và kiểu của từng module. Cập nhật docs/openapi.json khi đổi route.
 3. Không suy luận calo từ nhãn AI. Mọi phép tính dinh dưỡng theo gram đi qua backend. Thêm ca kiểm thử dữ liệu thiếu và làm tròn.
 4. Chạy [TEST_PLAN](TEST_PLAN.md). Bộ kiểm thử DB, ảnh và Admin tạo tài khoản và dữ liệu thật trong DB QA riêng. Đừng trỏ vào máy sản xuất. Bộ lịch sử có ca tích hợp staging không thuộc cấu hình v2. Không chạy chúng trên Capstone.

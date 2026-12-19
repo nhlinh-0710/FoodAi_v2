@@ -1,4 +1,15 @@
-# FoodAI 2.0 • Bàn giao kỹ thuật R2
+# FoodAI 2.0 • Bàn giao kỹ thuật R3
+
+**FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS**
+
+**25/30 gate đạt trong phạm vi đã kiểm thử.** Bảng AT có bằng chứng cho 36/36 tình huống, gồm AT-36 từ ZIP trên Ubuntu. Kết quả tổng hợp từ R2 và R3. [CI Linux](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231) dùng mã [9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/commit/9cd34899575d7f78213b24630e16aab25a7a04c0). Windows Docker Desktop chưa được thử.
+
+- [Hướng dẫn tiếp quản](../BAN_GIAO.md) có cách chạy, tạo Admin, ghi tiến độ Git, liên kết tới mã và thứ tự các việc tiếp theo.
+- V5 và màn xét duyệt có thay đổi công thức, giá và trích dẫn. Đã nâng các gói CPU của AI, sửa quyền chạy Nginx và kiểm tra khôi phục sau nâng cấp. Checkpoint và 20 lớp giữ nguyên. Bộ đo R3 chưa có dữ liệu gốc độc lập để khẳng định độ chính xác.
+- [Bảng 30 gate](RELEASE_READINESS_CHECKLIST.md), [36 tình huống](../docs/REQUIREMENT_TRACEABILITY_MATRIX.md), [bộ kiểm thử](FULL_TEST_EVIDENCE_REPORT.md), [bảo mật](SECURITY_ACCEPTANCE_REPORT.md), [cài sạch](CLEAN_INSTALL_REPORT.md). Mục lịch sử R2 dưới đây ghi kết quả tại mốc trước, bao gồm cả các hạn chế lúc đó.
+- Còn mở G02, G16, G20, G29, G30. Ở mốc 9cd3489, Trivy ghi nhận 357 kết quả HIGH và 3 CRITICAL trên bốn image. Đây là số cặp cảnh báo và gói theo image, có thể trùng mã CVE. Không triển khai công khai.
+
+## Bằng chứng lịch sử R2
 
 **FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS**
 

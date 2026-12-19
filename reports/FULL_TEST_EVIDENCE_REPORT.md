@@ -1,5 +1,20 @@
 # Kiểm thử và số đo
 
+Mốc ứng dụng [9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/commit/9cd34899575d7f78213b24630e16aab25a7a04c0). [GitHub Actions – 9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231) ghi lại từng bước cài từ ZIP và chạy trên Linux. Xem [bảng nghiệm thu hiện hành](RELEASE_READINESS_CHECKLIST.md).
+
+| Phạm vi R3 | Kết quả | Nguồn |
+|---|---|---|
+| Backend, web, dữ liệu | 598 JUnit trong bộ chọn, 13 Vitest, 16 kiểm thử Python dữ liệu. Qua lint, TypeScript và build | [kiểm thử R3](../docs/evidence/regression-r3.txt) |
+| Admin | Hai phiên độc lập, so sánh trước khi gửi, chặn tự duyệt, xử lý hai quyết định đồng thời, chặn phiên bản cũ, kiểm tra giá và rút đề xuất | [API và trình duyệt](../docs/evidence/reviews-r3.txt) |
+| Hệ thống QA | Qua 6 tập HTTP và 10 ca Chromium. Có 30 màn hình ở 7 kích thước, 6 trạng thái bổ sung và 3 hộp thoại duyệt. Hai ca bản đồ cần dịch vụ ngoài, chạy riêng sau khi sửa proxy của máy QA | [kiểm thử R3](../docs/evidence/regression-r3.txt) |
+| AI | Bản Python 3.11 độc lập dùng gói CPU mới, đủ 20 lớp, 14 unit, 9 ảnh cùng kết quả phát hiện so với R2 trong sai số điểm 0,001. Dữ liệu này chưa có nhãn độc lập | [Unit](../docs/evidence/ai-unit-r3.txt) · [So sánh](../docs/evidence/ai-parity-r3.jsonl) |
+| Tính bền | So sánh số hàng và SHA-256 của 7 bảng cùng 83 ảnh qua stop/start và restart backend trên QA. Đối chiếu dữ liệu 32 bảng sau phục hồi V5 | [Phục hồi](../docs/evidence/restore-r3.txt) |
+| Ngoài phạm vi | Chưa có Windows Docker Desktop, môi trường Capstone đang chạy, dữ liệu pilot Overture và đánh giá chính xác AI độc lập | [Tồn đọng](REMAINING_LIMITATIONS.md) |
+
+Bộ HTTP và Chromium cục bộ dùng MySQL V5, backend đã build, giao diện thật và container AI từ R2. Kiểm tra Linux CI dùng các image mới. Không dùng mẫu hiệu năng R2 để khẳng định tốc độ của image R3.
+
+## Bằng chứng lịch sử R2
+
 Chạy riêng từng nhóm, sau đó đối chiếu kết quả nhiều lớp. QA dùng dữ liệu tổng hợp và ảnh có nguồn. Các tệp bằng chứng chứa đầu ra đã lược phần nhạy cảm, không chứa toàn bộ log của máy. Xem [cách chạy lại](../docs/TEST_PLAN.md) và [ma trận AT](../docs/REQUIREMENT_TRACEABILITY_MATRIX.md).
 
 | Nhóm | Thực tế | Bằng chứng |

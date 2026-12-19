@@ -33,3 +33,5 @@
 - **R3** Đối chiếu CI dựng sạch, bảo toàn dữ liệu. Kiểm tra lại đề xuất giá, trạng thái nguồn bản đồ và phần duyệt nguồn.
 
 - **R3.1** Xem CI từ ZIP, kết quả quét image và danh sách còn thiếu trong BAN_GIAO.md.
+
+- **R3.2** Xem quét lại bốn image, tiếp tục G16 và thu thập hồ sơ cho G02, G29. Chưa phát hành công khai.

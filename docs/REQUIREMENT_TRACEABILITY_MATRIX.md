@@ -1,6 +1,6 @@
 # Truy vết nghiệm thu
 
-35 PASS, 0 NOT_VERIFIED, 1 BLOCKED. Trạng thái theo từng tình huống. Không coi kiểm tra HTTP là bằng chứng đã thao tác trên trình duyệt. PASS cho nhận diện nghĩa là model thật đã tạo vùng cho phép xác nhận. Chất lượng nhãn phải được đánh giá riêng.
+36 tình huống có bằng chứng đạt trong phạm vi kiểm tra, tổng hợp R2 và R3. AT-36 xác minh Linux. Chưa có kết quả bộ cài trên Windows. Phân biệt rõ phép thử API và thao tác Chromium.
 
 W, B và L lần lượt dùng workspace.spec.ts, governance.spec.ts và location.spec.ts trong apps/web/e2e. Xem thêm [nhật ký Chromium](evidence/chromium.txt) và [bàn ăn](evidence/table.jpg). A và N là live.py và nutrition.py ở tests/integration. I là smoke.py. F là kiểm tra tệp bổ sung. V là visual.spec.ts. P là kiểm tra lưu bền. D đối chiếu thêm [tình trạng cài đặt](../reports/CLEAN_INSTALL_REPORT.md).
 
@@ -39,9 +39,9 @@ W, B và L lần lượt dùng workspace.spec.ts, governance.spec.ts và locatio
 | AT-31 • Cross-account data isolation. | Đổi tài khoản đọc bữa, ảnh và xóa kế hoạch | Đọc chéo bị chặn. Kế hoạch vẫn còn | PASS | [A](evidence/api-tests.txt) |
 | AT-32 • Invalid upload. | PNG cắt ngắn, giả WebP và MIME sai | Từ chối. WebP hợp lệ trả 200 | PASS | [A](evidence/api-tests.txt) [F](evidence/webp.txt) |
 | AT-33 • Oversized upload. | Ảnh vượt hạn mức 10 MiB | 413 | PASS | [A](evidence/api-tests.txt) |
-| AT-34 • Kiểm tra toàn bộ viewport User/Admin. | 29 màn hình ở 7 kích thước | 203 ảnh chính và 42 ảnh trạng thái. Không tràn ngang, ảnh vỡ hoặc lỗi được bộ kiểm tra ghi nhận | PASS | [V](evidence/visual.json) |
-| AT-35 • Persistence qua stop/start. | Dừng và bật lại bốn dịch vụ | Số hàng ở sáu nhóm và hash ảnh giữ nguyên | PASS | [P](evidence/persistence.txt) |
-| AT-36 • Fresh installation từ release artifact. | Cài từ ZIP trên máy Docker sạch | Dung lượng dưới mức dự phòng build, không có máy Windows. Chưa chạy trọn vòng | BLOCKED | [D](evidence/operating-checks.txt) |
+| AT-34 • Kiểm tra toàn bộ viewport User/Admin. | 30 màn hình ở 7 kích thước | 210 ảnh chính, 42 ảnh trạng thái và kiểm tra bàn phím | PASS | [R3](evidence/regression-r3.txt) |
+| AT-35 • Persistence qua stop/start. | Dừng rồi bật bốn dịch vụ | SHA-256 của dữ liệu 7 bảng và ảnh nhất quán | PASS | [R3](evidence/regression-r3.txt) |
+| AT-36 • Fresh installation từ release artifact. | Giải nén ZIP trên Ubuntu sạch | 4 dịch vụ khỏe, 5 migration, 0 tài khoản trước khi kiểm thử | PASS | [CI Linux](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231) |
 
 ## Các tình huống bổ sung
 

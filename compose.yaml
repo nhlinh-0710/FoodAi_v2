@@ -1,7 +1,7 @@
 name: foodai-v2
 services:
   mysql:
-    image: mysql:8.0
+    build: ./infrastructure/mysql
     restart: unless-stopped
     command: ["--character-set-server=utf8mb4","--collation-server=utf8mb4_0900_ai_ci","--default-time-zone=+07:00","--innodb-redo-log-capacity=67108864","--binlog-expire-logs-seconds=604800"]
     environment:

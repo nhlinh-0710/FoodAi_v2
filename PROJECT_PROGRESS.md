@@ -33,3 +33,5 @@
 - **R3** Thêm V5, đề xuất và xét duyệt danh mục, giao diện hai Admin và kiểm thử. Nâng runtime AI CPU, sửa CI.
 
 - **R3.1** Đã thêm kiểm tra ZIP, chế độ Nginx không root, hash dữ liệu qua restart và kiểm kê image.
+
+- **R3.2** 9cd3489 đạt G25, G26 và AT-36 trên Linux. 25/30 gate có bằng chứng đạt.

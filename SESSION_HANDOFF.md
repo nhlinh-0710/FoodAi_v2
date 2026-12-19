@@ -33,3 +33,5 @@
 - **R3** Đọc BAN_GIAO.md. Xem GitHub Actions event push ở HEAD. Cập nhật đồng bộ image và cấu hình Nginx.
 
 - **R3.1** Đọc BAN_GIAO.md. Kiểm tra CI tại SHA đẩy lên. R2 là mốc lịch sử.
+
+- **R3.2** Đọc BAN_GIAO.md, đối chiếu quy trình quét image sau bản vá và ranh giới nghiệm thu Linux.

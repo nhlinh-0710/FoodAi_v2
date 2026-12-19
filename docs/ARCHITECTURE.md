@@ -16,7 +16,7 @@ Bốn dịch vụ trong dự án Compose `foodai-v2`. Ứng dụng web tiếng V
 
 Không có đồng bộ hai chiều với bản cũ. Kênh BroadcastChannel chỉ phát tín hiệu nạp lại trong cùng trình duyệt, không phát dữ liệu bữa ăn. Khi đổi tài khoản, cache bị xóa và phản hồi thuộc phiên trước bị loại. Máy khác cần nạp lại hoặc lấy dữ liệu khi tab lấy lại focus. Không có bảo đảm đồng bộ tức thời liên thiết bị.
 
-Ranh giới chưa tách hoàn toàn. Một số service dùng chung DTO và repository. 185 lớp Java giữ nguyên byte, 35 lớp đã chỉnh, 6 lớp mới. Danh sách theo lớp trong [JAVA_INVENTORY](JAVA_INVENTORY.md). Công thức và giá tham chiếu đọc từ JSON trong JAR. Một số module cũ chỉ phục vụ đối chiếu hoặc tác vụ offline.
+Ranh giới chưa tách hoàn toàn. Một số service dùng chung DTO và repository. 184 lớp Java giữ nguyên byte, 36 lớp đã chỉnh, 9 lớp mới. Danh sách theo lớp trong [JAVA_INVENTORY](JAVA_INVENTORY.md). Công thức và giá có bản gốc từ JSON trong JAR. `PublishedCatalog` ghép bản duyệt mới nhất theo khóa nghiệp vụ, không lấy đề xuất chờ xử lý. Với trích dẫn nguồn, `CatalogReviewService` cập nhật biến thể trong cùng giao dịch ghi quyết định. Đề xuất lưu phiên bản gốc và danh tính Admin. Khi thay bộ JSON đóng gói phải rà lại khóa, đơn vị và định lượng gốc trước khi cho phép áp dụng giá đã duyệt. Một số module cũ chỉ phục vụ đối chiếu hoặc tác vụ offline.
 
 ## Mã sơ đồ
 

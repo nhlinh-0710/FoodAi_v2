@@ -1,4 +1,13 @@
-# Cài đặt mới và kiểm tra vận hành
+# Cài mới và lưu dữ liệu
+
+**G25, G26 và AT-36 đạt trên Ubuntu 24.04.** Kiểm tra từ mã [9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/commit/9cd34899575d7f78213b24630e16aab25a7a04c0) trong [CI Linux](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231). [Bằng chứng đã lọc](../docs/evidence/install-r3.txt). Chưa kiểm thử trên Windows Docker Desktop hoặc máy Capstone.
+
+1. Tạo ZIP bằng `git archive`, kiểm tra SHA-256, giải nén và kiểm tra quyền chạy của script seed. Trước khi cài không có volume v2 trên runner. Chạy `bash start.sh` trong bản giải nén. Cả 4 dịch vụ khỏe, đủ V1–V5 và chưa có tài khoản. Trình chạy CI dùng Node và Python cho kiểm thử. Sản phẩm khởi động bằng Docker Compose.
+2. Xác minh UID frontend khác 0, pip check, danh mục, suy luận thật, tạo tài khoản, HTTP và Chromium. Chỉ sau bước kiểm tra bộ cài mới gắn dữ liệu kiểm thử AI chỉ đọc. Ứng dụng dùng đúng mã trong image.
+3. Thực hiện stop/start, restart backend rồi `up --build --force-recreate` có cache build. Kiểm tra API và so sánh hash 7 bảng cùng các tệp upload sau từng lần. Mã băm bao gồm đường dẫn tệp. Dữ liệu được giữ trong volume.
+4. Trên QA riêng, [kiểm tra lại](../docs/evidence/regression-r3.txt) với 83 ảnh có cùng tên tệp trong bảng chủ sở hữu, [khôi phục thử V5](../docs/evidence/restore-r3.txt) khớp SHA-256 dữ liệu cả 32 bảng. Đã phân tích cú pháp 7 tệp PowerShell và chạy status.ps1 với PowerShell trên Linux. Thử di chuyển giữa hai máy và kiểm tra quyền truy cập trên Windows vẫn là việc cần làm.
+
+## Bằng chứng lịch sử R2
 
 **G25 và AT-36 BLOCKED.** Máy đang dùng là Linux Cloud, Docker rootless dùng VFS. Không truy cập ổ D của Windows hoặc máy Docker sạch thứ hai. Không ghi lên thư mục Capstone.
 

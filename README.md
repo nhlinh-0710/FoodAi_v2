@@ -8,7 +8,7 @@ Nhận diện món Việt, xác nhận khẩu phần, ghi nhật ký dinh dưỡ
 
 ## Tiến độ R3
 
-Đã có luồng duyệt công thức, giá và nguồn dinh dưỡng với hai Admin. Xem [hướng dẫn](docs/ADMIN_GUIDE.md), [bằng chứng hồi quy](docs/evidence/regression-r3.txt) và [nhật ký tiếp quản](BAN_GIAO.md). Còn các gate chưa xác nhận. Trạng thái **FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS**.
+Đã có luồng duyệt công thức, giá và nguồn dinh dưỡng với hai Admin. Xem [hướng dẫn](docs/ADMIN_GUIDE.md), [bằng chứng hồi quy](docs/evidence/regression-r3.txt) và [nhật ký tiếp quản](BAN_GIAO.md). **25/30 gate đạt trong phạm vi đã kiểm thử.** Bảng AT có bằng chứng cho 36/36 tình huống, gồm AT-36 từ ZIP trên Ubuntu. Kết quả tổng hợp từ R2 và R3. [CI Linux](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231) dùng mã [9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/commit/9cd34899575d7f78213b24630e16aab25a7a04c0). Windows Docker Desktop chưa được thử. Trạng thái **FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS**.
 
 ## Mốc kiểm thử R2
 

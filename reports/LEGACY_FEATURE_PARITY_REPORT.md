@@ -11,7 +11,7 @@
 | Công thức, kho và mua sắm | Bổ sung kế hoạch bếp có revision | AT-16, 17. Giá và công thức có phạm vi giới hạn |
 | Khám phá và quay món | Giữ nghiệp vụ backend, viết lại điều khiển | AT-18, 19. Chưa bảo đảm độ phủ dị ứng |
 | Trợ lý | Chọn truy vấn dữ liệu nội bộ để hạn chế lộ thông tin và chi phí | AT-20. Câu hỏi ngoài nhóm ý định hỗ trợ có thể không được đáp ứng |
-| Quản trị | Phân quyền, CRUD món, biến thể, khẩu phần có kiểm soát và bảo vệ dữ liệu gốc | AT-21 đến 30. Cần hoàn thiện duyệt nguồn, giá và công thức. Chưa xác nhận đủ tương đương 11 phân hệ v1 |
+| Quản trị | Phân quyền, CRUD món, biến thể, khẩu phần có kiểm soát và bảo vệ dữ liệu gốc | AT-21 đến 30. Có [duyệt nguồn, giá, công thức](../docs/evidence/reviews-r3.txt). Còn thiếu khởi tạo công thức cùng định lượng và đối chiếu Admin với máy Capstone. Chưa xác nhận đủ tương đương 11 phân hệ v1 |
 | Frontend cũ | Thay HTML và JS toàn cục bằng ứng dụng React | Bộ test DOM v1 có giá trị đường cơ sở, không thể dùng số lượng test để chứng minh tương đương |
 | Hạ tầng, dữ liệu | Không sử dụng launcher và thông tin truy cập cũ. Tạo project, DB và mạng riêng | AT-35, 36. Chưa kiểm tra trọn vòng trên máy đích |
 

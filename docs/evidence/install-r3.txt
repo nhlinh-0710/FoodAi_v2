@@ -1,0 +1,21 @@
+Verified on GitHub Actions Ubuntu 24.04
+https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231/job/155621751951
+Commit 9cd34899575d7f78213b24630e16aab25a7a04c0
+Baseline before persistence checks
+users meals items owners reviews plans metadata
+11	7	9	6	12	1	25
+2bfbd6ed080f5abaa979e42192f3c8f8bdfb121475a717dfefb8aac2191f5088  -
+e114fefcdab0492e47369cb80e65880c42d1044fbef29b79db7e52aa53e0e581  -
+Packaging FoodAI-v2 from 9cd34899575d7f78213b24630e16aab25a7a04c0
+122b147ea499f47dc764005e3e9c8e938d235a4f7d17222de07a7f29eb41975d  FoodAI-v2.zip
+FoodAI-v2.zip: OK
+foodai-v2-ai-service-1   foodai-v2-ai-service   "uvicorn app.main:ap…"   ai-service   36 seconds ago   Up 35 seconds (healthy)
+foodai-v2-backend-1      foodai-v2-backend      "java -XX:MaxRAMPerc…"   backend      36 seconds ago   Up 22 seconds (healthy)
+foodai-v2-frontend-1     foodai-v2-frontend     "/docker-entrypoint.…"   frontend     36 seconds ago   Up 6 seconds (healthy)    80/tcp, 127.0.0.1:8092->8080/tcp
+foodai-v2-mysql-1        mysql:8.0              "docker-entrypoint.s…"   mysql        36 seconds ago   Up 35 seconds (healthy)
+No broken requirements found.
+Ran 14 tests in 0.122s
+8 passed (2.0m)
+{"database":"AVAILABLE","status":"OK"} PASS stop-start, matching row counts, row hashes and upload hashes
+{"database":"AVAILABLE","status":"OK"} PASS restart, matching row counts, row hashes and upload hashes
+{"status":"OK","database":"AVAILABLE"} PASS compose-rebuild, matching row counts, row hashes and upload hashes

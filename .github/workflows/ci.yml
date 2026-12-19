@@ -77,7 +77,11 @@ jobs:
           bash status.sh
           test "$(docker compose exec -T mysql sh -c 'MYSQL_PWD="$APP_PASSWORD" mysql -h127.0.0.1 -ufoodai_runtime -NB foodai_v2' <<< 'SELECT COUNT(*) FROM users')" = 0
           test "$(docker compose exec -T mysql sh -c 'MYSQL_PWD="$APP_PASSWORD" mysql -h127.0.0.1 -ufoodai_runtime -NB foodai_v2' <<< 'SELECT COUNT(*) FROM flyway_schema_history WHERE success=1')" = "$(find database/migrations -name 'V*__*.sql' | wc -l)"
-          test "$(docker compose exec -T frontend id -u)" != 0
+          for service in mysql backend ai-service frontend; do
+            uid=$(docker compose exec -T "$service" id -u)
+            test "$uid" -gt 0
+            echo "Non-root $service uid $uid"
+          done
           docker compose exec -T ai-service python -m pip check
           docker compose exec -T mysql sh -c 'MYSQL_PWD=$APP_PASSWORD mysql -h127.0.0.1 -ufoodai_runtime -B foodai_v2' <database/tests/integrity.sql
       - name: AI contracts and real inference

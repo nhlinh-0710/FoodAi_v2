@@ -5,6 +5,7 @@ RUN npm ci --no-audit --no-fund
 COPY . .
 RUN npm run build
 FROM nginx:1.29-alpine
+RUN apk upgrade --no-cache
 RUN sed -i -e '/^user /d' -e 's|^pid .*;|pid /tmp/nginx.pid;|' /etc/nginx/nginx.conf && chown -R nginx:nginx /var/cache/nginx
 USER nginx
 EXPOSE 8080

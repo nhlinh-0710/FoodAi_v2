@@ -19,6 +19,8 @@ So khớp SHA-256 theo đường dẫn trong package com.foodai.backend. Các l�
 | admin/AdminResponse.java | Giữ nguyên |
 | admin/AdminSystemHealthController.java | Giữ nguyên |
 | admin/AdminSystemHealthService.java | Đã sửa |
+| admin/CatalogReviewController.java | Mới |
+| admin/CatalogReviewService.java | Mới |
 | admin/GovernanceController.java | Mới |
 | auth/AuthController.java | Giữ nguyên |
 | auth/AuthService.java | Đã sửa |
@@ -32,6 +34,7 @@ So khớp SHA-256 theo đường dẫn trong package com.foodai.backend. Các l�
 | auth/dto/LoginRequest.java | Giữ nguyên |
 | auth/dto/RegisterRequest.java | Giữ nguyên |
 | auth/dto/UserSummaryResponse.java | Giữ nguyên |
+| catalog/PublishedCatalog.java | Mới |
 | chat/FoodChatController.java | Giữ nguyên |
 | chat/FoodChatRequest.java | Giữ nguyên |
 | chat/FoodChatResponse.java | Giữ nguyên |
@@ -176,7 +179,7 @@ So khớp SHA-256 theo đường dẫn trong package com.foodai.backend. Các l�
 | recommendation/EatOutRecommendationContract.java | Giữ nguyên |
 | recommendation/GeminiContextValidator.java | Giữ nguyên |
 | recommendation/HitlCatalogNextMealService.java | Đã sửa |
-| recommendation/HitlCookHomeService.java | Giữ nguyên |
+| recommendation/HitlCookHomeService.java | Đã sửa |
 | recommendation/JdbcRecommendationCatalog.java | Giữ nguyên |
 | recommendation/MealClassification.java | Giữ nguyên |
 | recommendation/MealContextResult.java | Giữ nguyên |

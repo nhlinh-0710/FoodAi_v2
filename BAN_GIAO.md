@@ -2,6 +2,16 @@
 
 **Đọc phần này trước khi sửa code.** Nhánh làm việc là `main` tại [nhlinh-0710/FoodAi_v2](https://github.com/nhlinh-0710/FoodAi_v2). Mốc [ca14338](https://github.com/nhlinh-0710/FoodAi_v2/commit/ca14338819c4a23932d2a0e2ccffa8814954ff19) có đủ 911 tệp khớp manifest bản R2. Xem các thay đổi sau đó bằng `git log --oneline ca14338..HEAD`. Trạng thái phát hành là **FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS**.
 
+## Hiện trạng R3
+
+**25/30 gate đạt trong phạm vi đã kiểm thử.** Bảng AT có bằng chứng cho 36/36 tình huống, gồm AT-36 từ ZIP trên Ubuntu. Kết quả tổng hợp từ R2 và R3. [CI Linux](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231) dùng mã [9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/commit/9cd34899575d7f78213b24630e16aab25a7a04c0). Windows Docker Desktop chưa được thử.
+
+- **Mở trước** [bảng gate](reports/RELEASE_READINESS_CHECKLIST.md), [kiểm thử](reports/FULL_TEST_EVIDENCE_REPORT.md) và [cài từ ZIP](reports/CLEAN_INSTALL_REPORT.md). Phần dưới ghi lịch sử theo thứ tự, kể cả các lỗi đã được sửa.
+- **Đã kiểm tra** 598 JUnit, 16 test dữ liệu, 13 Vitest, 14 unit AI, 6 tập API, 10 ca Chromium cục bộ. CI chạy riêng 8 ca Chromium không cần dịch vụ bản đồ bên ngoài. Kiểm tra hash 7 bảng và ảnh qua dựng lại, khôi phục 32 bảng sang schema mới. Dùng V6 cho lần đổi schema tiếp theo.
+- **Ưu tiên đầu** G20. Ở mốc 9cd3489, Trivy ghi nhận 357 kết quả HIGH và 3 CRITICAL trên bốn image. Đây là số cặp cảnh báo và gói theo image, có thể trùng mã CVE. Xem [danh sách theo image](docs/evidence/images-r3.txt) và `tests/security/images.py`. Trước khi thay phiên bản MySQL, kiểm tra lộ trình nâng cấp trên bản sao, đối chiếu backup và migration.
+- **Tính năng tiếp theo** G16. Mở `apps/web/src/reviews.tsx` và `CatalogReviewService.java`. Bổ sung quản lý nguyên liệu, định lượng và tạo công thức. Kiểm tra lại giới hạn dị ứng, đơn vị, chi phí, chính sách nhập cả bộ dinh dưỡng và lịch sử khi đổi bộ JSON. Mở rộng `tests/integration/reviews.py` và `apps/web/e2e/reviews.spec.ts` cùng lúc.
+- **Cần môi trường gốc** G02, G29. Đối chiếu 11 phân hệ Admin và hồ sơ nghiệm thu trên máy Capstone chỉ đọc, chạy lại pilot khi có dữ liệu gốc. Còn thiếu lượt cài trên Windows Docker Desktop. G30 chưa đạt, chưa mở hệ thống ra Internet.
+
 ## Tiếp quản trong lần đầu
 
 1. Clone vào thư mục mới. Chạy `git status -sb` và `git log -5 --oneline` để xác định phiên bản. Nếu tiếp quản bản đang hoạt động, bảo toàn `.env`, sao lưu MySQL và ảnh theo [hướng dẫn vận hành](docs/DEPLOYMENT_GUIDE.md) trước khi nâng cấp. Không chỉnh sửa dữ liệu, volume hoặc cổng 8088, 8091 của v1.
@@ -21,17 +31,9 @@
 | Dữ liệu | [Flyway](database/migrations), [kiểm tra toàn vẹn](database/tests) | R3 dùng V1–V5. Thêm migration mới cho thay đổi schema, không sửa migration đã chạy |
 | Nhận diện | [AI Service](apps/ai-service), [đánh giá](machine-learning/evaluation) | 20 lớp, kiểm hash checkpoint, xác nhận từng vùng trước khi lưu. Cần nhãn độc lập để đánh giá độ chính xác |
 
-## Phần còn mở từ R2
+## Mốc đối chiếu R2
 
-Kết quả tại mốc R2 là **23/30 gate và 35/36 tình huống đạt**. [Bảng nghiệm thu](reports/RELEASE_READINESS_CHECKLIST.md) và [bằng chứng](reports/FULL_TEST_EVIDENCE_REPORT.md) ghi lại lần đo đó. Khi có code mới, ghi kết quả mới bên dưới, không lấy số R2 làm kết quả của bản mới.
-
-| Gate | Việc cần làm tiếp | Bằng chứng để đóng |
-|---|---|---|
-| G16 | Quản trị nguồn dinh dưỡng, công thức, giá và phê duyệt. Phân biệt nội dung được đề xuất với dữ liệu User đang dùng | API và trình duyệt kiểm tra vai trò, phiên bản cũ, replay, lịch sử, duyệt và tác động tới User |
-| G20 | Đánh giá 5 mã OSV của PyTorch CPU, tương thích torchvision và phụ thuộc OpenCV headless | Quét lại thư viện, image, kiểm tra bản dựng mới và suy luận thật |
-| G25, G26 | Cài trên máy Docker trống đủ dung lượng, thử trên Windows, rebuild với dữ liệu thử | AT-36, số hàng trước và sau, SHA-256 ảnh, kết quả khôi phục |
-| G02, G29 | Đối chiếu Capstone và máy v1 ở đúng commit gốc. Thu thập đủ dữ liệu ngoài kho cho PoiRemediationTest | Biên bản so sánh, pilot chạy thật và xác nhận v1 không bị thay đổi |
-| G30 | Kiểm thử lại các gate còn mở, xem kết quả CI ở đúng commit | Chỉ đổi trạng thái khi mọi gate bắt buộc đã đạt. Triển khai công khai cần duyệt riêng |
+Tại `ca14338` có 23/30 gate và 35/36 tình huống đạt. R3 bổ sung bằng chứng G25, G26 và AT-36 trên Linux. Kiểm tra nhánh bằng `git log --oneline ca14338..HEAD` để phân biệt cập nhật ứng dụng với cập nhật tài liệu.
 
 ## Quy tắc lưu tiến độ
 
@@ -78,3 +80,13 @@ Kết quả tại mốc R2 là **23/30 gate và 35/36 tình huống đạt**. [B
 - Trên Linux, dùng `mkdir -p ../goi-r3` rồi `bash scripts/release-archive.sh ../goi-r3` từ thư mục gốc. Chỉ nội dung đã commit ở HEAD vào ZIP. Giữ riêng SHA-256 và commit. Dùng thư mục mới cho lần đóng gói tiếp theo. CI tự đóng gói, kiểm tra hash, giải nén và chạy bộ cài trên volume trống. Theo dõi [lượt chạy theo nhánh](https://github.com/nhlinh-0710/FoodAi_v2/actions/workflows/ci.yml?query=branch%3Amain).
 - [CI của 024da88](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50435311158) qua Trivy, dựng 4 dịch vụ, API và Chromium nhưng `compose start` không hiểu `--wait`. Đã thay bằng đọc trạng thái 4 dịch vụ và thử lại tại máy. [CI của 7ae9ed3](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50435890111) bị Maven Central trả 429 khi tải POM. Dockerfile chỉ thử lại khi phát hiện giới hạn này.
 - Xem bảng kết quả quét image của CI. Bộ quét báo lỗi khi không kiểm kê được và ghi cảnh báo kèm trạng thái G20 BLOCKED nếu có mã mức HIGH hoặc CRITICAL, kể cả mã chưa có bản vá. Không dùng màu xanh của workflow để suy ra G20 đã đạt. Kiểm tra tách biệt bốn image và rà soát cảnh báo trước khi phát hành.
+
+### R3 · Kết quả kiểm tra bộ cài
+
+- [CI Linux](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50436330231) đã chạy bộ cài từ ZIP của [9cd3489](https://github.com/nhlinh-0710/FoodAi_v2/commit/9cd34899575d7f78213b24630e16aab25a7a04c0), sau đó so sánh dữ liệu qua stop/start, restart và tạo lại 4 container. [Kết quả CI](docs/evidence/install-r3.txt). [Biên bản phục hồi QA](docs/evidence/restore-r3.txt).
+- Đợt tiếp theo vá các image. Phải kiểm tra bằng chứng từ đúng commit trước khi dùng bản mới. Khi tiếp quản, xác nhận HEAD bằng `git ls-remote origin refs/heads/main`. Xem [lịch sử Actions](https://github.com/nhlinh-0710/FoodAi_v2/actions) theo từng commit. Đối chiếu riêng G20 kể cả khi CI kết thúc thành công.
+
+### G20 · Cập nhật image sau khi quét
+
+- Nâng gói hệ điều hành trong các image Alpine và Debian. MySQL giữ phiên bản 8.0.46, tạo image riêng từ `infrastructure/mysql/Dockerfile`, cập nhật các gói Oracle Linux, chạy bằng mysql và bỏ hai công cụ không dùng là mysqlsh và gosu. CLI mysql, mysqldump và lệnh bootstrap được giữ nguyên. CI kiểm tra UID của cả bốn tiến trình.
+- Trước khi nâng một bản cài đang dùng cần sao lưu, xác nhận tài khoản mysql có quyền ghi vào volume và thử trên bản sao. Không chuyển phiên bản dữ liệu hoặc tự sửa quyền trên volume cũ. Nếu hệ điều hành chưa có bản vá, giữ G20 mở và kiểm tra lại trước khi phát hành.
