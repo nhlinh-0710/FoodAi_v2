@@ -3,6 +3,7 @@ package com.foodai.backend.admin;
 import com.foodai.backend.admin.AdminResourcePolicy.Resource;
 import com.foodai.backend.auth.CurrentUser;
 import com.foodai.backend.catalog.PublishedCatalog;
+import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.*;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -109,7 +110,7 @@ public class CatalogReviewService {
         var base=target(kind,id);
         if (!base.version().equals(precondition(match))) throw conflict();
         var changes=validate(base,body.get("changes"));
-        if (base.values().equals(changes) || mapper.valueToTree(base.values()).equals(mapper.valueToTree(changes)))
+        if (unchanged(base,changes))
             throw new AdminFailure(400,"NO_CHANGE","Cần thay đổi ít nhất một giá trị.");
         var holder=new GeneratedKeyHolder();
         jdbc.update(connection->{
@@ -186,6 +187,14 @@ public class CatalogReviewService {
         if (!match.matches("\"[a-f0-9]{64}\"")) throw invalid();
         return match.substring(1,65);
     }
+    static boolean unchanged(Target base, Map<String,Object> proposed) {
+        if (!base.kind().equals("prices")) return base.values().equals(proposed);
+        // The source stores DECIMAL, whereas validated VND amounts are integral Java longs.
+        return base.values().keySet().equals(proposed.keySet()) && proposed.entrySet().stream().allMatch(field ->
+                base.values().get(field.getKey()) instanceof Number original
+                && new BigDecimal(original.toString()).compareTo(new BigDecimal(field.getValue().toString())) == 0);
+    }
+
     static Map<String,Object> validate(Target target,JsonNode changes) {
         shape(changes,target.values().keySet());
         Map<String,Object> next=new LinkedHashMap<>();

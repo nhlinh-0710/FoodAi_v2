@@ -836,8 +836,10 @@ public class HitlCatalogNextMealService {
         current.replaceAll((name, original) -> {
             var edit = edits.get("EAT_OUT_DISH:" + dishKeys.get(name));
             if (edit == null) return original;
-            return new NextMealContract.EatOutPriceRange(edit.values().path("lower").decimalValue(),
-                    edit.values().path("upper").decimalValue(), "VND", "Giá tham khảo đã duyệt · Đà Nẵng");
+            var low = edit.values().path("lower").decimalValue();
+            var high = edit.values().path("upper").decimalValue();
+            if (low.compareTo(original.min()) == 0 && high.compareTo(original.max()) == 0) return original;
+            return new NextMealContract.EatOutPriceRange(low, high, "VND", "Giá tham khảo đã duyệt · Đà Nẵng");
         });
         return current;
     }

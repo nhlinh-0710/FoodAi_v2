@@ -18,7 +18,7 @@
 | Ghi bữa và hồ sơ | [backend](apps/backend/src/main/java/com/foodai/backend), [API](docs/API_REFERENCE.md) | If-Match theo phiên bản lúc mở form, UUID cho một ý định tạo bữa, giữ snapshot lịch sử |
 | Quản trị và truy vết | [admin](apps/backend/src/main/java/com/foodai/backend/admin), [admin.tsx](apps/web/src/admin.tsx) | Kiểm quyền tại server, chống gửi trùng, xác nhận thao tác nguy hiểm, giữ Admin cuối |
 | Công thức, giá, gợi ý | [recommendation](apps/backend/src/main/java/com/foodai/backend/recommendation), [JSON đóng gói](apps/backend/src/main/resources/data) | Kiểm tra giá, đơn vị, dị ứng trước khi xếp hạng. Thông tin thiếu không được hiểu là an toàn |
-| Dữ liệu | [Flyway](database/migrations), [kiểm tra toàn vẹn](database/tests) | R2 dùng V1–V4. Thêm migration mới cho thay đổi schema, không sửa migration đã chạy |
+| Dữ liệu | [Flyway](database/migrations), [kiểm tra toàn vẹn](database/tests) | R3 dùng V1–V5. Thêm migration mới cho thay đổi schema, không sửa migration đã chạy |
 | Nhận diện | [AI Service](apps/ai-service), [đánh giá](machine-learning/evaluation) | 20 lớp, kiểm hash checkpoint, xác nhận từng vùng trước khi lưu. Cần nhãn độc lập để đánh giá độ chính xác |
 
 ## Phần còn mở từ R2
@@ -64,3 +64,9 @@ Kết quả tại mốc R2 là **23/30 gate và 35/36 tình huống đạt**. [B
 - Đã nâng PyTorch CPU 2.16.0 và torchvision CPU 0.29.1, chuyển sang gói Ultralytics headless 8.4.234. Môi trường thử Python 3.11 tách riêng qua `pip check`, 14 unit test và [9 ảnh so với R2](docs/evidence/ai-parity-r3.jsonl). Từ `apps/ai-service`, chạy `python - < ../../machine-learning/evaluation/parity.py` sau khi cài đúng phụ thuộc theo Dockerfile. Đây là so sánh đầu ra cùng checkpoint, không đo độ chính xác. [OSV](docs/evidence/osv-r3.json) không trả mã nào cho 96 gói Maven và 55 gói Python ở lần đo này. Vẫn cần quét image cuối cùng.
 - Đọc log [CI 931f001](https://github.com/nhlinh-0710/FoodAi_v2/actions/runs/50434308200). Linux dựng được bốn dịch vụ, nhưng Trivy báo DS-0002 cho Nginx và Playwright dừng cài trên Ubuntu 26.04. Chuyển runner sang Ubuntu 24.04. Nginx chạy bằng tài khoản nginx, cổng nội bộ 8080, URL máy chủ giữ nguyên. Khi nâng cấp, cập nhật đồng bộ image, Compose, cấu hình Nginx và Caddy. Dùng `bash start.sh` để build lại sau khi sao lưu.
 - `tests/integration/persistence.sh` chỉ chạy trong GitHub Actions trên DB thử có dữ liệu. So sánh số hàng và SHA-256 dữ liệu 7 bảng, số ảnh và băm nội dung ảnh theo đường dẫn qua hai lần stop/start và build lại có thay container. Đã kiểm tra bước đọc snapshot cục bộ. Xem kết quả CI theo **event push** của đúng SHA rồi mới kết luận.
+
+### G16 · Chặn sửa trích dẫn đơn lẻ và giữ đúng trạng thái dữ liệu
+
+- Sửa lỗi nhận đề xuất giá y hệt vì khác kiểu số. Khi hoàn nguyên nội dung, phục hồi thông tin xác minh gốc của công thức và nhãn nguồn giá. Tên nguyên liệu ưu tiên tiếng Việt. Nguồn địa điểm chưa kiểm tra hiện `NOT_PROBED`, liên kết bản đồ hiện `LINK_ONLY`.
+- `AdminMutationService` chặn sửa riêng trích dẫn bằng PATCH. Trong **Biến thể** dùng **Đề xuất nguồn**. Trường hợp thay cả bộ dinh dưỡng có quy tắc riêng trong [API](docs/API_REFERENCE.md). Cập nhật [từ điển](docs/DATABASE_DATA_DICTIONARY.md) và [ERD](docs/diagrams/05-erd.mmd) sau V5.
+- Kiểm tra cục bộ đạt 598 JUnit, 16 kiểm thử dữ liệu, 13 Vitest, lint, typecheck, build, 6 kịch bản Python tích hợp và 2 ca trình duyệt xét duyệt. Xem [báo cáo xét duyệt](docs/evidence/reviews-r3.txt). Máy QA dùng AI R2. Bản AI mới chạy trong môi trường Python độc lập và CI. Xem tiếp kết quả kiểm thử cài đặt và mạng trước nghiệm thu.

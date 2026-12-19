@@ -326,55 +326,53 @@ public class AdminReadService {
         long nextId=items.size()+1L;
         var edits = publications == null ? Map.<String, com.foodai.backend.catalog.PublishedCatalog.Entry>of() : publications.latest("prices");
         try(InputStream in=getClass().getResourceAsStream("/data/eat-out-prices.v1.json")){
-            if(in!=null){
-                JsonNode root=mapper.readTree(in);
-                JsonNode entries=root.get("entries");
-                if(entries!=null && entries.isArray()){
-                    for(JsonNode e:entries){
-                        Map<String,Object> row=new LinkedHashMap<>();
-                        row.put("id",nextId++);
-                        row.put("priceType","EAT_OUT_DISH");
-                        row.put("itemKey",e.path("dishKey").asText(""));
-                        row.put("nameVi",e.path("nameVi").asText(""));
-                        row.put("region",e.path("region").asText("DN_PILOT"));
-                        row.put("basisQuantity",1);
-                        row.put("unit","SERVING");
-                        row.put("currency","VND");
-                        row.put("lower",e.path("min").isNumber()?e.path("min").decimalValue():null);
-                        row.put("upper",e.path("max").isNumber()?e.path("max").decimalValue():null);
-                        var edit = edits.get("EAT_OUT_DISH:" + row.get("itemKey"));
-                        if (edit != null) {
-                            row.put("lower", edit.values().path("lower").decimalValue());
-                            row.put("upper", edit.values().path("upper").decimalValue());
-                        }
-                        row.put("approvalStatus","APPROVED");
-                        row.put("verificationStatus","ESTIMATED");
-                        row.put("source",e.path("source").asText("ESTIMATED_DISH_CATALOG"));
-                        row.put("readOnly",true);
-                        row.put("dataOrigin","RUNTIME_JSON_CATALOG");
-                        items.add(row);
-                    }
+            if(in==null) throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");
+            JsonNode root=mapper.readTree(in);
+            JsonNode entries=root.get("entries");
+            if (entries == null || !entries.isArray() || entries.isEmpty()) throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");
+            for(JsonNode e:entries){
+                Map<String,Object> row=new LinkedHashMap<>();
+                row.put("id",nextId++);
+                row.put("priceType","EAT_OUT_DISH");
+                row.put("itemKey",e.path("dishKey").asText(""));
+                row.put("nameVi",e.path("nameVi").asText(""));
+                row.put("region",e.path("region").asText("DN_PILOT"));
+                row.put("basisQuantity",1);
+                row.put("unit","SERVING");
+                row.put("currency","VND");
+                row.put("lower",e.path("min").isNumber()?e.path("min").decimalValue():null);
+                row.put("upper",e.path("max").isNumber()?e.path("max").decimalValue():null);
+                var edit = edits.get("EAT_OUT_DISH:" + row.get("itemKey"));
+                if (edit != null) {
+                    row.put("lower", edit.values().path("lower").decimalValue());
+                    row.put("upper", edit.values().path("upper").decimalValue());
                 }
+                row.put("approvalStatus","APPROVED");
+                row.put("verificationStatus","ESTIMATED");
+                row.put("source",e.path("source").asText("ESTIMATED_DISH_CATALOG"));
+                row.put("readOnly",true);
+                row.put("dataOrigin","RUNTIME_JSON_CATALOG");
+                items.add(row);
             }
-        } catch(Exception ignored){
-            // Keep loaded ingredient prices if eat-out file unreadable.
+        } catch (Exception malformed) {
+            throw new AdminFailure(503, "ADMIN_DATA_UNAVAILABLE", "Không đọc được bảng giá ăn ngoài.");
         }
         return List.copyOf(items);
     }
 
     private List<Map<String,Object>> buildLocationsCatalog() {
         boolean geoapifyReady=!geoapifyApiKey.isBlank();
-        boolean overtureReady=tableExists("overture_pois");
+
         List<Map<String,Object>> list=new ArrayList<>();
-        list.add(locationRow(1L,"Local Grocery & Market Catalog (Đà Nẵng)","LOCAL_CATALOG","AVAILABLE","DN_PILOT",
-                "Danh mục siêu thị/chợ địa phương nội bộ cho tính năng Địa điểm gần tôi và Handoff đi chợ.",true));
-        list.add(locationRow(2L,"OpenStreetMap + Leaflet Interactive Map","MAP_TILES","AVAILABLE","GLOBAL",
+        list.add(locationRow(1L,"Chợ và siêu thị tại Đà Nẵng","LOCAL_CATALOG","NOT_PROBED","DN_PILOT",
+                "Chưa xác nhận phạm vi dữ liệu chợ và siêu thị tại Đà Nẵng.",true));
+        list.add(locationRow(2L,"Bản đồ OpenStreetMap","MAP_TILES","NOT_PROBED","GLOBAL",
                 "Bản đồ tương tác hiển thị vị trí người dùng và danh sách cửa hàng gần đây.",true));
-        list.add(locationRow(3L,"Google Maps External Handoff","EXTERNAL_LINK","AVAILABLE","GLOBAL",
+        list.add(locationRow(3L,"Chỉ đường Google Maps","EXTERNAL_LINK","LINK_ONLY","GLOBAL",
                 "Chuyển hướng tìm quán ăn / chỉ đường trực tiếp sang Google Maps khi nhà cung cấp địa điểm trực tuyến chưa cấu hình.",true));
-        list.add(locationRow(4L,"Geoapify Places Live Provider","EXTERNAL_API",geoapifyReady?"AVAILABLE":"NOT_CONFIGURED","VN",
-                geoapifyReady?"Đang bật tìm địa điểm trực tuyến qua Geoapify.":"Chưa cấu hình GEOAPIFY_API_KEY; hệ thống đang dùng OpenStreetMap Live (Photon + Nominatim) làm nguồn tìm kiếm trực tiếp trong ứng dụng.",true));
-        list.add(locationRow(5L,"OpenStreetMap Live Search (Photon & Nominatim)","OPEN_DATA_API","AVAILABLE","VN",
+        list.add(locationRow(4L,"Geoapify Places Live Provider","EXTERNAL_API",geoapifyReady?"NOT_PROBED":"NOT_CONFIGURED","VN",
+                geoapifyReady?"Đã cấu hình Geoapify, chưa kiểm tra kết nối.":"Chưa cấu hình Geoapify. Kiểm tra dịch vụ tìm kiếm OpenStreetMap riêng.",true));
+        list.add(locationRow(5L,"Tìm kiếm OpenStreetMap (Photon và Nominatim)","OPEN_DATA_API","NOT_PROBED","VN",
                 "Tìm kiếm quán ăn, cà phê, chợ, siêu thị và giải mã khu vực trực tiếp trong FoodAI theo giấy phép ODbL (có giới hạn tần suất & bộ nhớ đệm ngắn hạn).",true));
         return List.copyOf(list);
     }

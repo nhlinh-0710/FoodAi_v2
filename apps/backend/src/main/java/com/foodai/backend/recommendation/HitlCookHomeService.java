@@ -231,7 +231,9 @@ public class HitlCookHomeService {
             JsonNode values = edit.values();
             List<String> steps = new ArrayList<>();
             for (JsonNode step : values.path("steps")) steps.add(step.asString());
-            return new RecipeSpec(id, original.recipeKey(), original.foodId(), values.path("title").asString(),
+            String title = values.path("title").asString();
+            if (original.title().equals(title) && original.steps().equals(steps)) return original;
+            return new RecipeSpec(id, original.recipeKey(), original.foodId(), title,
                     original.category(), original.servings(), "ESTIMATED_EXISTING_DATASET",
                     original.sourceName(), true, false, List.copyOf(steps), original.ingredients());
         });
@@ -241,6 +243,10 @@ public class HitlCookHomeService {
             var edit = priceEdits.get("COOK_HOME_INGREDIENT:" + key);
             if (edit == null) return original;
             JsonNode values = edit.values();
+            if (original.minimum() != null && original.reference() != null && original.maximum() != null
+                    && original.minimum().compareTo(values.path("lower").decimalValue()) == 0
+                    && original.reference().compareTo(values.path("reference").decimalValue()) == 0
+                    && original.maximum().compareTo(values.path("upper").decimalValue()) == 0) return original;
             return new PriceSpec(key, original.unit(), original.basisQuantity(),
                     values.path("lower").decimalValue(), values.path("reference").decimalValue(),
                     values.path("upper").decimalValue(), original.region(), "ESTIMATED");
@@ -554,12 +560,19 @@ public class HitlCookHomeService {
         Snapshot snapshot = currentCatalog();
         List<Map<String, Object>> list = new ArrayList<>();
         long idx = 1;
+        Map<String,String> ingredientNames = new LinkedHashMap<>();
+        for (var recipe : snapshot.recipes().values()) {
+            for (var ingredient : recipe.ingredients()) {
+                if (!ingredient.nameVi().isBlank())
+                    ingredientNames.putIfAbsent(ingredient.ingredientKey(), ingredient.nameVi());
+            }
+        }
         for (PriceSpec ps : snapshot.prices().values()) {
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("id", idx++);
             row.put("priceType", "COOK_HOME_INGREDIENT");
             row.put("itemKey", ps.ingredientKey());
-            row.put("nameVi", ps.ingredientKey().replace('_', ' '));
+            row.put("nameVi", ingredientNames.getOrDefault(ps.ingredientKey(), ps.ingredientKey()));
             row.put("region", ps.region());
             row.put("basisQuantity", ps.basisQuantity());
             row.put("unit", ps.unit());

@@ -119,7 +119,11 @@ public class AdminMutationService {
             String json=reads.writeJson(metadata);
             jdbc.update("INSERT INTO admin_catalog_metadata(resource_type,resource_id,revision,metadata_json,updated_at) VALUES('prices',?,1,?,?) ON DUPLICATE KEY UPDATE revision=revision+1,metadata_json=VALUES(metadata_json),updated_at=VALUES(updated_at)",id,json,utc(now));
             jdbc.update("INSERT INTO admin_catalog_metadata_history(resource_type,resource_id,revision,metadata_json,actor_id,created_at) SELECT resource_type,resource_id,revision,metadata_json,?,? FROM admin_catalog_metadata WHERE resource_type='prices' AND resource_id=?",actor.userId(),utc(now),id);
-        }else{if(catalog==null)throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");catalog.patch(resource,id,body,before,actor.userId(),now);}
+        }else{
+            if(catalog==null)throw new AdminFailure(503,"ADMIN_DATA_UNAVAILABLE");
+            if(resource==AdminResourcePolicy.Resource.variants) checkSourceUpdate(body,before);
+            catalog.patch(resource,id,body,before,actor.userId(),now);
+        }
         Map<String,Object>result=method.equals("DELETE")?Map.of("id",id,"deleted",true):reads.detail(resource,id);
         String operation=method.equals("POST")?"CREATE":method.equals("DELETE")?"DELETE":"UPDATE";
         audit.success(actor,"ADMIN_"+resource.name().toUpperCase(java.util.Locale.ROOT)+"_"+operation,resource.path(),id);
@@ -141,4 +145,23 @@ public class AdminMutationService {
         if(value==null||!allowed.contains(value))throw new AdminFailure(400,"INVALID_ADMIN_REQUEST");return value;
     }
     static String utc(Instant instant){return instant.atOffset(ZoneOffset.UTC).format(java.time.format.DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS"));}
+
+    // Standalone citations are reviewed. Keep the full nutrition replacement API for imports,
+    // which must supply all four values, change the nutrient data and lose primary verification.
+    static void checkSourceUpdate(JsonNode body, Map<String,Object> before) {
+        if (!body.has("nutritionSource")) return;
+        JsonNode source = body.get("nutritionSource");
+        if (source.isString() && source.asString().equals(before.get("nutritionSource"))) return;
+        var macros = List.of("caloriesKcal", "proteinG", "carbsG", "fatG");
+        boolean replacement = "AVAILABLE".equals(body.path("nutritionStatus").asText(
+                    String.valueOf(before.get("nutritionStatus"))))
+                && macros.stream().allMatch(field -> body.path(field).isNumber())
+                && macros.stream().anyMatch(field -> !(before.get(field) instanceof Number value)
+                    || body.get(field).decimalValue().compareTo(new java.math.BigDecimal(value.toString())) != 0)
+                && !body.has("dataQuality") && !body.has("verificationStatus");
+        if (!replacement) {
+            throw new AdminFailure(409,"SOURCE_REVIEW_REQUIRED",
+                    "Hãy gửi đề xuất thay đổi từ mục Nguồn dinh dưỡng để quản trị viên khác xét duyệt.");
+        }
+    }
 }

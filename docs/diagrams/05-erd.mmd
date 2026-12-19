@@ -17,6 +17,11 @@ erDiagram
         bigint id PK
         bigint user_id FK
     }
+    catalog_reviews {
+        bigint id PK
+        bigint author_id FK
+        bigint reviewer_id FK
+    }
     diary_items {
         bigint id PK
         bigint meal_id FK
@@ -131,6 +136,8 @@ erDiagram
     }
     users |o--o{ audit_logs : actor_user_id
     users ||--o{ auth_codes : user_id
+    users ||--o{ catalog_reviews : author_id
+    users |o--o{ catalog_reviews : reviewer_id
     foods |o--o{ diary_items : food_id
     diary_meals ||--o{ diary_items : meal_id
     recognition_items |o--o{ diary_items : recognition_item_id

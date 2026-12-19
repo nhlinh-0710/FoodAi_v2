@@ -61,6 +61,11 @@ def run(b,u):
     call(a,root+"targets/prices/1/reviews",dict(changes=dict(lower=50,reference=70,upper=5),reason="QA"),
          headers=key(target("prices/1")["version"]),allow=(400,))
     report("reviews: RBAC, If-Match, shape, empty steps, price bounds, stale target")
+    statuses={x["providerType"]:x["status"] for x in call(a,"admin/locations")["items"]}
+    assert statuses["MAP_TILES"]==statuses["OPEN_DATA_API"]=="NOT_PROBED"
+    assert statuses["EXTERNAL_LINK"]=="LINK_ONLY"
+    assert statuses["EXTERNAL_API"] in ("NOT_CONFIGURED","NOT_PROBED")
+    report("unprobed external providers do not claim availability")
     before=t["values"]
     edited=dict(title=before["title"]+" QA",steps=before["steps"]+["Đối chiếu trên máy QA."])
     row=submit("recipes/1",edited)
@@ -91,7 +96,12 @@ def run(b,u):
     prices=call(a,"admin/prices?size=100")["items"]
     for item in ["data03-hmong-mustard-greens","banh_bao"]:
         path="prices/"+str(next(r["id"] for r in prices if r["itemKey"]==item))
-        original=target(path)["values"]
+        price_target=target(path)
+        original=price_target["values"]
+        if item.startswith("data03-"):
+            assert item not in price_target["name"]
+        call(a,root+"targets/"+path+"/reviews",dict(changes=original,reason="QA no change"),
+             headers=key(price_target["version"]),allow=(400,))
         changed={k:v+1000 for k,v in original.items()}
         def read():
             if item=="banh_bao":
@@ -114,10 +124,16 @@ def run(b,u):
         variant=call(a,"admin/variants",dict(foodId=food["id"],variantKey="test",nameVi="QA nguồn",active=False,nutritionStatus="PENDING"),headers=key())
         path="sources/"+str(variant["id"])
         values=dict(nutritionSource="Tài liệu đối chiếu QA 2026")
+        direct="admin/variants/"+str(variant["id"])
+        call(a,direct,values,"PATCH",headers=key(call(a,direct)["version"]),allow=(409,))
+        draft=submit(path,dict(nutritionSource="Đề xuất ban đầu"))
+        call(a,direct,dict(nameVi="QA nguồn cập nhật"),"PATCH",headers=key(call(a,direct)["version"]))
+        decide(b,draft,"APPROVED",409)
+        decide(a,draft,"WITHDRAWN")
         decide(b,submit(path,values),"APPROVED")
         assert target(path)["values"]==values
         assert call(a,"admin/variants/"+str(variant["id"]))["verificationStatus"]=="UNVERIFIED"
-        report("source change published without claiming primary verification")
+        report("source-only direct PATCH and stale approval blocked, reviewed source remains unverified")
     finally:
         for kind,record in (("variants",variant),("foods",food)):
             if record:

@@ -117,3 +117,46 @@ test("catalog review: independent decision, rejected history and mobile confirma
   await page.getByLabel("Đề xuất sửa #1", { exact: true }).click();
   await expect(title).toHaveValue(original);
 });
+
+test("price validation and withdrawing a proposed citation from the variant list", async ({
+  page,
+}) => {
+  expect(process.env.FOODAI_QA).toBe("private-v2-test");
+  await signIn(page, process.env.QA_ADMIN!, process.env.QA_ADMIN_PASSWORD!);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/admin/prices");
+  await page.getByLabel("Đề xuất sửa #1", { exact: true }).click();
+  const dialog = page.locator("dialog");
+  await expect(dialog).not.toContainText("data03-");
+  await page
+    .getByLabel("Lý do và tài liệu đối chiếu")
+    .fill("Kiểm tra giá tham khảo");
+  const preview = page.getByText("Xem trước thay đổi", { exact: true });
+  await preview.click();
+  await expect(dialog.getByRole("alert")).toContainText("ít nhất một");
+  const min = dialog.locator("input[name=lower]");
+  await min.fill("99999999");
+  await preview.click();
+  await expect(dialog.getByRole("alert")).toContainText("thứ tự giá");
+  await page.keyboard.press("Escape");
+  await page.goto("/admin/variants");
+  await page.getByLabel("Đề xuất nguồn #1", { exact: true }).click();
+  const reason = "Đối chiếu trích dẫn " + randomUUID().slice(0, 8);
+  await dialog
+    .locator("textarea[name=nutritionSource]")
+    .fill("Ghi chú QA cần đối chiếu");
+  await page.getByLabel("Lý do và tài liệu đối chiếu").fill(reason);
+  await preview.click();
+  await page.getByText("Gửi đề xuất", { exact: true }).click();
+  await expect(page.getByText(/Đã gửi đề xuất #/)).toBeVisible();
+  await page.goto("/admin/reviews");
+  const item = page.locator(".reviewItem").filter({ hasText: reason });
+  await item.click();
+  await page.getByText("Rút đề xuất", { exact: true }).click();
+  await page.getByLabel("Ghi chú quyết định").fill("Cần bổ sung trích dẫn.");
+  await page.getByText("Xác nhận rút đề xuất", { exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await page.getByLabel("Trạng thái đề xuất").selectOption("WITHDRAWN");
+  await item.click();
+  await expect(dialog).toContainText("Cần bổ sung trích dẫn.");
+});

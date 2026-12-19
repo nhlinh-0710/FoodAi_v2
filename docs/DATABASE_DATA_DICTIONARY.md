@@ -1,6 +1,6 @@
 # Từ điển dữ liệu MySQL
 
-Kết xuất metadata từ MySQL đang chạy. 31 bảng, 38 khóa ngoại trên 40 cặp cột. Hai khóa ghép ở diary_items và food_portions tham chiếu food_variants qua (variant_id, food_id). Bảng hệ thống Flyway được tính riêng với 30 bảng nghiệp vụ. Kiểu DECIMAL hiển thị cả precision và scale. Xem CHECK, UNIQUE tổ hợp và hành vi ON DELETE trong database/migrations.
+Kết xuất metadata từ MySQL đang chạy. 32 bảng, 40 khóa ngoại trên 42 cặp cột. Hai khóa ghép ở diary_items và food_portions tham chiếu food_variants qua (variant_id, food_id). Bảng hệ thống Flyway được tính riêng với 31 bảng nghiệp vụ. Kiểu DECIMAL hiển thị cả precision và scale. Xem CHECK, UNIQUE tổ hợp và hành vi ON DELETE trong database/migrations.
 
 ## Đối chiếu với bản phát hành v1
 
@@ -11,6 +11,7 @@ Kết xuất metadata từ MySQL đang chạy. 31 bảng, 38 khóa ngoại trên
 | admin_request_receipts | admin_request_receipts | Giữ tên và mô hình khóa |
 | audit_logs | audit_logs | Giữ tên và mô hình khóa |
 | auth_codes | auth_codes | Giữ tên và mô hình khóa |
+| — | catalog_reviews | Đề xuất, chênh lệch, phiên bản gốc và quyết định của Admin |
 | diary_items | diary_items | Giữ tên và mô hình khóa |
 | diary_meals | diary_meals | Bổ sung chỉ mục ix_history_record |
 | discovery_poi_assessments | discovery_poi_assessments | Giữ tên và mô hình khóa |
@@ -103,13 +104,37 @@ Kết xuất metadata từ MySQL đang chạy. 31 bảng, 38 khóa ngoại trên
 | consumed_at | datetime(3)  | YES |  |  |
 | created_at | datetime(3) DEFAULT_GENERATED | NO |  |  |
 
+## catalog_reviews
+
+| Trường | Kiểu | NULL | Khóa | Tham chiếu |
+|---|---|---|---|---|
+| id | bigint auto_increment | NO | PRI |  |
+| kind | varchar(16)  | NO | MUL |  |
+| target_id | bigint  | NO |  |  |
+| item_key | varchar(190)  | NO |  |  |
+| item_name | varchar(255)  | NO |  |  |
+| base_version | char(64)  | NO |  |  |
+| before_json | json  | NO |  |  |
+| proposed_json | json  | NO |  |  |
+| reason | varchar(500)  | NO |  |  |
+| author_id | bigint  | NO | MUL | users.id |
+| request_key | char(36)  | NO |  |  |
+| request_hash | char(64)  | NO |  |  |
+| created_at | timestamp(3) DEFAULT_GENERATED | NO |  |  |
+| state | varchar(12)  | NO | MUL |  |
+| reviewer_id | bigint  | YES | MUL | users.id |
+| decision_key | char(36)  | YES |  |  |
+| decision_hash | char(64)  | YES |  |  |
+| decision_note | varchar(500)  | YES |  |  |
+| decided_at | timestamp(3)  | YES |  |  |
+
 ## diary_items
 
 | Trường | Kiểu | NULL | Khóa | Tham chiếu |
 |---|---|---|---|---|
 | id | bigint auto_increment | NO | PRI |  |
 | meal_id | bigint  | NO | MUL | diary_meals.id |
-| food_id | bigint  | YES | MUL | food_variants.food_id, foods.id |
+| food_id | bigint  | YES | MUL | foods.id, food_variants.food_id |
 | variant_id | bigint  | YES | MUL | food_variants.id |
 | recognition_item_id | bigint  | YES | MUL | recognition_items.id |
 | food_name_snapshot | varchar(200)  | NO |  |  |

@@ -1,0 +1,10 @@
+PASS reviews: RBAC, If-Match, shape, empty steps, price bounds, stale target
+PASS unprobed external providers do not claim availability
+PASS reviews: no self-approval, withdrawal, replay, concurrent decisions [200,409], stale rejection, Cook Home + Discovery
+PASS price approved and reverted with live user projection data03-hmong-mustard-greens
+PASS price approved and reverted with live user projection banh_bao
+PASS source-only direct PATCH and stale approval blocked, reviewed source remains unverified
+PASS audit trail for all four actions
+✓  1 e2e/reviews.spec.ts:29:1 › catalog review: independent decision, rejected history and mobile confirmation (8.4s)
+✓  2 e2e/reviews.spec.ts:121:1 › price validation and withdrawing a proposed citation from the variant list (4.6s)
+2 passed (15.1s)

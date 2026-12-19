@@ -100,7 +100,6 @@ const writable: Record<string, string[]> = {
     "proteinG",
     "carbsG",
     "fatG",
-    "nutritionSource",
     "active",
   ],
 };
@@ -132,6 +131,17 @@ const names: Record<string, string> = {
   portions: "khẩu phần",
 };
 const translate: Record<string, string> = {
+  NOT_PROBED: "Chưa kiểm tra",
+  NOT_CONFIGURED: "Chưa cấu hình",
+  LINK_ONLY: "Liên kết ngoài",
+  LOCAL_CATALOG: "Danh mục địa phương",
+  OPEN_DATA_API: "Dữ liệu mở",
+  EXTERNAL_API: "API bên ngoài",
+  EXTERNAL_LINK: "Liên kết ngoài",
+  MAP_TILES: "Lớp bản đồ",
+  UNAVAILABLE: "Không khả dụng",
+  DEGRADED: "Gián đoạn một phần",
+  LOCAL_STORAGE_FALLBACK: "Lưu tại máy chủ",
   COOK_HOME_INGREDIENT: "Nguyên liệu",
   EAT_OUT_DISH: "Ăn ngoài",
   DRAFT: "Bản nháp",
@@ -540,8 +550,23 @@ function Detail({
               )}
             </label>
           ))}
+          {section === "variants" && (
+            <small>
+              Muốn đổi trích dẫn, đóng cửa sổ này và chọn Đề xuất nguồn ở dòng
+              của biến thể.
+            </small>
+          )}
           {fields.length > 0 && (
-            <button className="primary">Xem thay đổi</button>
+            <button
+              className="primary"
+              disabled={
+                section === "variants" &&
+                nutrition === "AVAILABLE" &&
+                !row.nutritionSource
+              }
+            >
+              Xem thay đổi
+            </button>
           )}
           {canDelete && (
             <button
@@ -662,7 +687,9 @@ function Health() {
                       "badge " + (c.status === "AVAILABLE" ? "" : "warn")
                     }
                   >
-                    {c.status}
+                    {c.status === "AVAILABLE"
+                      ? "Khả dụng"
+                      : translate[c.status] || c.status}
                   </span>
                 </div>
                 <p>{c.detail}</p>
@@ -676,7 +703,9 @@ function Health() {
   );
 }
 function Table({ section }: { section: string }) {
-  const reviewable = ["recipes", "prices", "sources"].includes(section);
+  const reviewable = ["recipes", "prices", "sources", "variants"].includes(
+    section,
+  );
   const [proposing, propose] = useState<number>(),
     [sent, receipt] = useState<number>();
   const [query, set] = useState(""),
@@ -737,7 +766,7 @@ function Table({ section }: { section: string }) {
       {reviewable && <ReviewNotice id={sent} />}
       {proposing && (
         <Propose
-          section={section}
+          section={section === "variants" ? "sources" : section}
           id={proposing}
           close={(id) => {
             propose(undefined);
@@ -819,7 +848,7 @@ function Table({ section }: { section: string }) {
                     <td key={k} data-label={labels[k] || k}>
                       {k === "dataQuality"
                         ? quality(String(r[k]))
-                        : k === "priceType"
+                        : k === "priceType" || section === "locations"
                           ? translate[String(r[k])] || display(r[k])
                           : k === "lower" || k === "upper"
                             ? number(r[k] as number)
@@ -831,10 +860,14 @@ function Table({ section }: { section: string }) {
                       {reviewable && (
                         <button
                           className="subtle"
-                          aria-label={"Đề xuất sửa #" + r.id}
+                          aria-label={
+                            (section === "variants"
+                              ? "Đề xuất nguồn #"
+                              : "Đề xuất sửa #") + r.id
+                          }
                           onClick={() => propose(r.id)}
                         >
-                          Đề xuất
+                          {section === "variants" ? "Đề xuất nguồn" : "Đề xuất"}
                         </button>
                       )}
                       <button
