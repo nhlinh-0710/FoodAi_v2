@@ -31,3 +31,5 @@
 - **R2** 594 JUnit chọn lọc đạt cả hai lượt. Ca pilot riêng lỗi tệp ngoài kho. Đạt 13 Vitest, 14 AI, 16 catalog, 8 Playwright. Kiểm tra 72 lượt axe, 175 lượt liên kết bàn phím. SQL và 66 ảnh khôi phục riêng khớp.
 
 - **R3** 594 JUnit, 13 Vitest, 7 ca Chromium, 14 unit AI, 9 ảnh khớp R2 và OSV 151 gói. Xem docs/evidence.
+
+- **R3.1** 598 JUnit, 16 test dữ liệu, 13 Vitest, 10 ca Chromium, 6 tập API, 83 ảnh và 7 bảng khớp sau khởi động lại.

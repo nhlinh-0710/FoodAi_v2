@@ -63,30 +63,51 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Clean local installation
+      - name: Create and verify a release archive from the exact checkout
+        run: |
+          bash scripts/release-archive.sh "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP" && sha256sum --check FoodAI-v2.zip.sha256 && unzip -q FoodAI-v2.zip)
+          test -x "$RUNNER_TEMP/FoodAI-v2/database/seeds/init.sh"
+      - name: Clean local installation from ZIP
+        working-directory: ${{ runner.temp }}/FoodAI-v2
         run: |
           python -m pip install httpx==0.28.1
+          docker volume ls --format '{{.Name}}' | grep -q '^foodai-v2_' && exit 1
           bash start.sh
           bash status.sh
+          test "$(docker compose exec -T mysql sh -c 'MYSQL_PWD="$APP_PASSWORD" mysql -h127.0.0.1 -ufoodai_runtime -NB foodai_v2' <<< 'SELECT COUNT(*) FROM users')" = 0
+          test "$(docker compose exec -T mysql sh -c 'MYSQL_PWD="$APP_PASSWORD" mysql -h127.0.0.1 -ufoodai_runtime -NB foodai_v2' <<< 'SELECT COUNT(*) FROM flyway_schema_history WHERE success=1')" = "$(find database/migrations -name 'V*__*.sql' | wc -l)"
           test "$(docker compose exec -T frontend id -u)" != 0
           docker compose exec -T ai-service python -m pip check
           docker compose exec -T mysql sh -c 'MYSQL_PWD=$APP_PASSWORD mysql -h127.0.0.1 -ufoodai_runtime -B foodai_v2' <database/tests/integrity.sql
       - name: AI contracts and real inference
+        working-directory: ${{ runner.temp }}/FoodAI-v2
         run: |
           docker compose -f compose.yaml -f compose.test.yaml up -d --no-build --wait ai-service
           docker compose exec -T ai-service env -u FOODAI_AI_API_KEY python -m unittest discover -s tests -v
           docker compose exec -T ai-service python - <machine-learning/evaluation/smoke.py
           docker compose exec -T ai-service python - <machine-learning/evaluation/stress.py
       - name: API security and Chromium
+        working-directory: ${{ runner.temp }}/FoodAI-v2
         env:
           FOODAI_QA: private-v2-test
         run: |
           (cd apps/web && npm ci && npx playwright install chromium --with-deps)
           python tests/integration/acceptance.py
       - name: Verify saved records and images after restart and rebuild
+        working-directory: ${{ runner.temp }}/FoodAI-v2
         env:
           FOODAI_QA: private-v2-test
         run: bash tests/integration/persistence.sh
+      - name: Install the image scanner
+        uses: aquasecurity/setup-trivy@e6c2c5e321ed9123bda567646e2f96565e34abe1
+        with:
+          version: v0.69.3
+          cache: true
+      - name: Inventory high and critical findings on all four runtime images
+        working-directory: ${{ runner.temp }}/FoodAI-v2
+        run: python tests/security/images.py
       - name: Stop QA services
+        working-directory: ${{ runner.temp }}/FoodAI-v2
         if: always()
         run: if test -f .env; then bash stop.sh; fi

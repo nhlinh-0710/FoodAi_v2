@@ -1,0 +1,52 @@
+R3 • QA Linux with local bind mounts • 7ae9ed3
+Java 21 • Maven 3.9.11 • tests/integration/junit.args
+[INFO] Tests run: 598, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+Python database unit tests
+Ran 16 tests • OK
+Frontend lint, TypeScript, Vitest 13 tests and production build • OK
+HTTP tests on the QA instance
+reviews OK
+live OK
+nutrition OK
+gacha OK
+recommendations OK
+workspace OK
+✓  1 e2e/reviews.spec.ts:29:1 › catalog review: independent decision, rejected history and mobile confirmation (8.4s)
+✓  2 e2e/reviews.spec.ts:121:1 › price validation and withdrawing a proposed citation from the variant list (4.6s)
+2 passed (15.1s)
+✓  1 e2e/governance.spec.ts:16:1 › role isolation, edit, user tab synchronization and rollback (6.9s)
+✓  2 e2e/governance.spec.ts:77:1 › real mixed table produces multiple editable regions and no automatic meal (2.7s)
+user 360 11 navigation links reached
+user 390 11 navigation links reached
+user 768 11 navigation links reached
+user 1024 11 navigation links reached
+user 1366 11 navigation links reached
+user 1440 11 navigation links reached
+user 1920 11 navigation links reached
+admin 360 15 navigation links reached
+admin 390 15 navigation links reached
+admin 768 15 navigation links reached
+admin 1024 15 navigation links reached
+admin 1366 15 navigation links reached
+admin 1440 15 navigation links reached
+admin 1920 15 navigation links reached
+✓  3 e2e/keyboard.spec.ts:17:1 › User and Admin navigation: Tab, reverse Tab, focus boundaries, ESC and Enter (15.1s)
+6 states x 7 widths, 12 axe scans, keyboard Escape/Enter/Space, DRAFT -> PUBLISHED -> ARCHIVED -> DELETE
+✓  4 e2e/states.spec.ts:19:1 › admin lifecycle, focus return, loading, error, empty and modal views (11.4s)
+210 screens 0 axe findings
+✓  5 e2e/visual.spec.ts:51:1 › responsive workspace audit (1.4m)
+✓  6 e2e/workspace.spec.ts:14:1 › register, profile, scan, corrections, manual, partial, diary, kitchen, assistant and logout (17.3s)
+6 passed (2.3m)
+Places 15 pins 15 tiles 4
+✓  1 e2e/location.spec.ts:3:1 › manual area, attribution, both selection directions, explicit route link (5.1s)
+No request on denial. Explicit consent, simulated browser coordinates, real POIs: 15
+✓  2 e2e/resilience.spec.ts:3:1 › location opt-in, denial, unavailable tiles, erase and network failure (2.8s)
+2 passed (9.9s)
+Maps first returned 502. Retested after updating the outbound proxy address only on the local QA stack.
+users meals items owners reviews plans metadata
+60	70	92	83	30	11	119
+2af0f71ae498bbff5b268b57eb71d39305cd6b88c53b436a280ba52ec4241e1d  -
+4936cd5cf3d8513f4ff1364c523f4f8e40fb53829c53d01f779b6b307293ed17  -
+{"status":"OK","database":"AVAILABLE"} PASS stop-start, matching row counts, row hashes and upload hashes
+{"status":"OK","database":"AVAILABLE"} PASS restart, matching row counts, row hashes and upload hashes

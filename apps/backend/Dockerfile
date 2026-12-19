@@ -2,7 +2,22 @@ FROM maven:3.9.11-eclipse-temurin-21 AS build
 WORKDIR /build
 COPY pom.xml .
 COPY src ./src
-RUN --mount=type=cache,target=/root/.m2 mvn -B -DskipTests package
+RUN --mount=type=cache,target=/root/.m2 <<'BUILD'
+set -eu
+for delay in 0 30 60; do
+    if [ "$delay" -gt 0 ]; then
+        echo "Maven Central rate limit, waiting ${delay}s before retry"
+        sleep "$delay"
+    fi
+    if mvn -B -U -ntp -DskipTests package > /tmp/build.log 2>&1; then
+        cat /tmp/build.log
+        exit 0
+    fi
+    cat /tmp/build.log
+    grep -Eq 'status code: 429|429 Too Many Requests' /tmp/build.log || exit 1
+done
+exit 1
+BUILD
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 RUN mkdir -p /app/data/uploads && chown -R 10001:10001 /app

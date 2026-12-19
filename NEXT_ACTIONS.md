@@ -31,3 +31,5 @@
 - **R2** Ưu tiên giải quyết cảnh báo bảo mật, xác nhận máy đủ dung lượng, cài mới và rebuild từ ZIP. Hoàn thiện quản trị giá, công thức, nguồn và đối chiếu Capstone, Windows, pilot. Chỉ triển khai công khai khi được phê duyệt.
 
 - **R3** Đối chiếu CI dựng sạch, bảo toàn dữ liệu. Kiểm tra lại đề xuất giá, trạng thái nguồn bản đồ và phần duyệt nguồn.
+
+- **R3.1** Xem CI từ ZIP, kết quả quét image và danh sách còn thiếu trong BAN_GIAO.md.

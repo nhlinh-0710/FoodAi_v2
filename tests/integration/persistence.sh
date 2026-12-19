@@ -15,10 +15,10 @@ SELECT (SELECT COUNT(*) FROM users), (SELECT COUNT(*) FROM diary_meals),
        (SELECT COUNT(*) FROM catalog_reviews), (SELECT COUNT(*) FROM kitchen_plans),
        (SELECT COUNT(*) FROM admin_catalog_metadata_history);
 SQL
-)
+) || return 1
   read -r users meals items owners reviews _ <<<"$counts"
   (( users > 1 && meals > 0 && items > 0 && owners > 0 && reviews > 0 )) || { echo "Incomplete test fixtures" >&2; return 1; }
-  files=$(stack exec -T backend sh -ec 'cd /app/data/uploads; find . -type f -exec sha256sum {} \;' | LC_ALL=C sort)
+  files=$(stack exec -T backend sh -ec 'cd /app/data/uploads; find . -type f -exec sha256sum {} \;' | LC_ALL=C sort) || return 1
   [[ -n "$files" && $(wc -l <<<"$files") -eq $owners ]] || { echo "Image ownership count mismatch" >&2; return 1; }
   printf 'users meals items owners reviews plans metadata\n%s\n' "$counts"
   printf '%s\n' "$files" | sha256sum
@@ -31,11 +31,27 @@ verify() {
   curl --noproxy '*' -fsS http://127.0.0.1:8092/api/health
   echo " PASS $1, matching row counts, row hashes and upload hashes"
 }
+wait_healthy() {
+  local deadline=$((SECONDS+360)) running
+  while (( SECONDS < deadline )); do
+    running=$(stack ps --format '{{.Service}} {{.Health}}' | LC_ALL=C sort)
+    if [[ "$running" == $'ai-service healthy\nbackend healthy\nfrontend healthy\nmysql healthy' ]]; then
+      return 0
+    fi
+    sleep 3
+  done
+  stack ps -a
+  return 1
+}
 before=$(snapshot)
 echo "$before"
 stack stop
-stack start --wait --wait-timeout 360
+stack start
+wait_healthy
 verify stop-start
+stack restart backend
+wait_healthy
+verify restart
 (( $(df -Pk . | awk 'END {print $4}') >= 18874368 )) || { echo 'Allow at least 18 GiB before rebuild.' >&2; exit 1; }
 stack up -d --build --force-recreate --wait --wait-timeout 360
 verify compose-rebuild

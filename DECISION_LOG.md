@@ -31,3 +31,5 @@
 - **R2** Giữ phiên bản khi mở biểu mẫu, so sánh trong giao dịch và dùng khóa UUID cho cả hai đường tạo bữa. Chỉ cho xóa bản tự tạo đủ điều kiện, dữ liệu tham chiếu theo phiên bản vẫn chỉ đọc.
 
 - **R3** Lưu thay đổi có phê duyệt trong MySQL. Dùng bản Ultralytics headless cùng phiên bản, giữ checkpoint gốc.
+
+- **R3.1** Giữ xác minh ở từng lớp. Dùng archive từ Git thay vì đóng gói thư mục chạy.

@@ -31,3 +31,5 @@
 - **R2** Cụm QA V4 ở 127.0.0.1 cổng 8092. Dùng cặp web và backend mới cùng lúc. Còn G02, G16, G20, G25, G26, G29, G30. Xem báo cáo R2 thay cho kết luận các phase trước.
 
 - **R3** Đọc BAN_GIAO.md. Xem GitHub Actions event push ở HEAD. Cập nhật đồng bộ image và cấu hình Nginx.
+
+- **R3.1** Đọc BAN_GIAO.md. Kiểm tra CI tại SHA đẩy lên. R2 là mốc lịch sử.

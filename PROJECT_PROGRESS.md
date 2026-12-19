@@ -31,3 +31,5 @@
 - **R2** G10, G11, G12, G19, G21, G22 đã có bằng chứng. 23/30 gate và 35/36 AT đạt. Đọc reports/RELEASE_READINESS_CHECKLIST.md.
 
 - **R3** Thêm V5, đề xuất và xét duyệt danh mục, giao diện hai Admin và kiểm thử. Nâng runtime AI CPU, sửa CI.
+
+- **R3.1** Đã thêm kiểm tra ZIP, chế độ Nginx không root, hash dữ liệu qua restart và kiểm kê image.

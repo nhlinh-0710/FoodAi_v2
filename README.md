@@ -6,7 +6,11 @@ Nhận diện món Việt, xác nhận khẩu phần, ghi nhật ký dinh dưỡ
 
 ![Tổng quan trên trình duyệt](docs/evidence/ui/home-1440.jpg)
 
-## Bản kiểm thử R2
+## Tiến độ R3
+
+Đã có luồng duyệt công thức, giá và nguồn dinh dưỡng với hai Admin. Xem [hướng dẫn](docs/ADMIN_GUIDE.md), [bằng chứng hồi quy](docs/evidence/regression-r3.txt) và [nhật ký tiếp quản](BAN_GIAO.md). Còn các gate chưa xác nhận. Trạng thái **FOODAI_V2_PARTIALLY_COMPLETE_WITH_BLOCKERS**.
+
+## Mốc kiểm thử R2
 
 Có 23/30 gate và 35/36 tình huống đạt trong phạm vi đã đo. Xem [bàn giao](reports/FOODAI_V2_FINAL_MASTER_REPORT.md), [bảng gate](reports/RELEASE_READINESS_CHECKLIST.md) và [cảnh báo bảo mật](reports/SECURITY_ACCEPTANCE_REPORT.md). V4 bổ sung kiểm soát phiên bản hồ sơ, mục tiêu và bữa ăn. Khi nâng cấp, sao lưu dữ liệu, triển khai đồng thời backend và web, cập nhật [header bắt buộc trên API](docs/API_REFERENCE.md). Chỉ dùng dữ liệu thử trong môi trường riêng.
 
