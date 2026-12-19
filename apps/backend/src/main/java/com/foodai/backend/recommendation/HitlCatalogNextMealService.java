@@ -88,6 +88,8 @@ public class HitlCatalogNextMealService {
     private final Clock clock;
     private final DailyNutritionService dailyNutrition;
     private final Map<String, NextMealContract.EatOutPriceRange> eatOutPricesByNormName;
+    private final Map<String, String> dishKeys = new HashMap<>();
+    @Autowired private com.foodai.backend.catalog.PublishedCatalog publications;
 
     public HitlCatalogNextMealService(
             FoodVariantRepository variants,
@@ -171,7 +173,7 @@ public class HitlCatalogNextMealService {
         this.eatOutPricesByNormName = loadEatOutPrices();
     }
 
-    private static Map<String, NextMealContract.EatOutPriceRange> loadEatOutPrices() {
+    private Map<String, NextMealContract.EatOutPriceRange> loadEatOutPrices() {
         Map<String, NextMealContract.EatOutPriceRange> map = new HashMap<>();
         try (InputStream in = HitlCatalogNextMealService.class.getResourceAsStream("/data/eat-out-prices.v1.json")) {
             if (in == null) return map;
@@ -189,6 +191,10 @@ public class HitlCatalogNextMealService {
                             : e.path("region").asText("");
                     String src = e.path("source").asText("ESTIMATED_DISH_CATALOG") + " · " + regionLabel;
                     NextMealContract.EatOutPriceRange range = new NextMealContract.EatOutPriceRange(min, max, "VND", src);
+                    if (dishKey != null && !dishKey.isBlank()) {
+                        dishKeys.put(norm(dishKey.replace('_', ' ')), dishKey);
+                        if (nameVi != null && !nameVi.isBlank()) dishKeys.put(norm(nameVi), dishKey);
+                    }
                     if (nameVi != null && !nameVi.isBlank()) map.put(norm(nameVi), range);
                     if (dishKey != null && !dishKey.isBlank()) map.put(norm(dishKey.replace('_', ' ')), range);
                 }
@@ -371,6 +377,7 @@ public class HitlCatalogNextMealService {
         List<CandidateCombo> eligible = new ArrayList<>();
         List<CandidateCombo> unpricedDiscovery = new ArrayList<>();
 
+        var currentPrices = currentEatOutPrices();
         for (FoodVariant v : availableVariants) {
             Food f = v.getFood();
             if (f == null || excludedFoodIds.contains(f.getId())) continue;
@@ -380,7 +387,7 @@ public class HitlCatalogNextMealService {
             List<FoodPortion> candidatePortions = resolveActivePortions(f, v, portionsByFood);
             if (candidatePortions.isEmpty()) continue;
 
-            NextMealContract.EatOutPriceRange eatOutPrice = resolveEatOutPrice(f);
+            NextMealContract.EatOutPriceRange eatOutPrice = resolveEatOutPrice(f, currentPrices);
             String budgetStatus = evaluateBudgetStatus(maxBudget, eatOutPrice);
             boolean withinBudget = maxBudget == null || "WITHIN_BUDGET".equals(budgetStatus);
 
@@ -821,12 +828,26 @@ public class HitlCatalogNextMealService {
         };
     }
 
-    private NextMealContract.EatOutPriceRange resolveEatOutPrice(Food food) {
+    private Map<String, NextMealContract.EatOutPriceRange> currentEatOutPrices() {
+        if (publications == null) return eatOutPricesByNormName;
+        var edits = publications.latest("prices");
+        if (edits.isEmpty()) return eatOutPricesByNormName;
+        var current = new HashMap<>(eatOutPricesByNormName);
+        current.replaceAll((name, original) -> {
+            var edit = edits.get("EAT_OUT_DISH:" + dishKeys.get(name));
+            if (edit == null) return original;
+            return new NextMealContract.EatOutPriceRange(edit.values().path("lower").decimalValue(),
+                    edit.values().path("upper").decimalValue(), "VND", "Giá tham khảo đã duyệt · Đà Nẵng");
+        });
+        return current;
+    }
+
+    private NextMealContract.EatOutPriceRange resolveEatOutPrice(Food food, Map<String, NextMealContract.EatOutPriceRange> prices) {
         if (food == null || food.getNameVi() == null) return null;
-        NextMealContract.EatOutPriceRange direct = eatOutPricesByNormName.get(norm(food.getNameVi()));
+        NextMealContract.EatOutPriceRange direct = prices.get(norm(food.getNameVi()));
         if (direct != null) return direct;
         if (norm(food.getNameVi()).contains("banh canh")) {
-            return eatOutPricesByNormName.get("banh can");
+            return prices.get("banh can");
         }
         return null;
     }

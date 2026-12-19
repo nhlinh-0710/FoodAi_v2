@@ -44,3 +44,10 @@ Kết quả tại mốc R2 là **23/30 gate và 35/36 tình huống đạt**. [B
 ### Mốc khởi đầu
 
 Đối chiếu SHA-256 của 911 tệp R2 với checkout tại `ca14338` và xác nhận HEAD trên GitHub trùng khớp. Thêm tài liệu này và liên kết từ README. Việc tiếp theo là G16, bắt đầu từ quy trình rà soát dữ liệu có lưu lịch sử.
+
+### G16 · API duyệt thay đổi danh mục
+
+- Đã thêm `database/migrations/V5__catalog_reviews.sql`, `CatalogReviewService`, `CatalogReviewController` và `PublishedCatalog`. Flyway nâng từ V4 lên V5 trên DB thử đã sao lưu. Rerun các migration đã áp dụng bằng tay sẽ gây lỗi.
+- Dùng `GET admin/governance/targets/{kind}/{id}` với `kind` là `recipes`, `prices` hoặc `sources` để nhận values và version. POST tới cùng đường dẫn thêm `/reviews` với `changes` và `reason`. Xem `GET admin/governance/reviews?state=PENDING&page=0`. POST `admin/governance/reviews/{id}/decision` với `state` và `note`. Hai lệnh POST cần If-Match có nháy kép và Idempotency-Key UUID v4. Có thể phê duyệt, từ chối hoặc tự rút. Người tạo không thể tự duyệt.
+- Đã kiểm 594 JUnit, migration đến V5 và `python tests/integration/reviews.py` trên DB QA. Thử hai Admin, hai quyết định đồng thời, thay đổi gốc khi chờ duyệt, ghi lại cùng khóa, giá ăn ngoài, giá nguyên liệu, nguồn, công thức và lịch sử. Test tạm cấp quyền cho tài khoản QA mới rồi hạ về User. Xem [kết quả](docs/evidence/reviews-api.txt).
+- Công thức chỉ cho sửa tên và các bước. Giá chỉ cho hiệu chỉnh số tiền, giữ đơn vị và vùng. Bản đã duyệt vẫn là ước tính. Lưu ý khi đổi JSON gốc, cần đối chiếu khóa nghiệp vụ với các bản đã duyệt trong MySQL. Phần tiếp theo là giao diện gửi, đọc và xử lý đề xuất.

@@ -1,0 +1,6 @@
+PASS reviews: RBAC, If-Match, shape, empty steps, price bounds, stale target
+PASS reviews: no self-approval, withdrawal, replay, concurrent decisions [200,409], stale rejection, Cook Home + Discovery
+PASS price approved and reverted with live user projection data03-hmong-mustard-greens
+PASS price approved and reverted with live user projection banh_bao
+PASS source change published without claiming primary verification
+PASS audit trail for all four actions

@@ -316,11 +316,15 @@ public class AdminReadService {
         return output;
     }
 
+    @org.springframework.beans.factory.annotation.Autowired
+    private com.foodai.backend.catalog.PublishedCatalog publications;
+
     private List<Map<String,Object>> buildRuntimePricesCatalog() {
         List<Map<String,Object>> items=new ArrayList<>();
         var cook=hitlCookHome==null?null:hitlCookHome.getIfAvailable();
         if(cook!=null)items.addAll(cook.adminIngredientPricesSnapshot());
         long nextId=items.size()+1L;
+        var edits = publications == null ? Map.<String, com.foodai.backend.catalog.PublishedCatalog.Entry>of() : publications.latest("prices");
         try(InputStream in=getClass().getResourceAsStream("/data/eat-out-prices.v1.json")){
             if(in!=null){
                 JsonNode root=mapper.readTree(in);
@@ -338,6 +342,11 @@ public class AdminReadService {
                         row.put("currency","VND");
                         row.put("lower",e.path("min").isNumber()?e.path("min").decimalValue():null);
                         row.put("upper",e.path("max").isNumber()?e.path("max").decimalValue():null);
+                        var edit = edits.get("EAT_OUT_DISH:" + row.get("itemKey"));
+                        if (edit != null) {
+                            row.put("lower", edit.values().path("lower").decimalValue());
+                            row.put("upper", edit.values().path("upper").decimalValue());
+                        }
                         row.put("approvalStatus","APPROVED");
                         row.put("verificationStatus","ESTIMATED");
                         row.put("source",e.path("source").asText("ESTIMATED_DISH_CATALOG"));

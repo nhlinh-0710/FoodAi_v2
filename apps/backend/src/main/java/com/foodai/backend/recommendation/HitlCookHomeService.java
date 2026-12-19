@@ -14,17 +14,14 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Collections;
+import com.foodai.backend.catalog.PublishedCatalog;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
-/**
- * Read-only Cook-at-Home fallback service using the 30 existing workspace home-cooked
- * Vietnamese recipes (cook-home-recipes.v1.json) and 76 approved ingredient price estimates
- * (cook-home-prices.v1.json). Requires zero database schema changes and never fabricates
- * recipes, prices, or allergen safety claims.
- */
+/** Packaged recipes and prices plus corrections explicitly approved in the admin workspace. */
 @Service
 public class HitlCookHomeService {
 
@@ -160,7 +157,7 @@ public class HitlCookHomeService {
         } catch (Exception ignored) {
             // Keep empty price map if resource unreadable; prices stay UNKNOWN rather than zero.
         }
-        this.pricesByKey = Map.copyOf(loadedPrices);
+        this.pricesByKey = Collections.unmodifiableMap(loadedPrices);
         this.priceRegionDefault = regionDef;
 
         Map<Long, RecipeSpec> loadedRecipes = new LinkedHashMap<>();
@@ -217,7 +214,38 @@ public class HitlCookHomeService {
         this.provenance = prov;
         this.yoloBaseFoodsCovered = covered;
         this.yoloBaseFoodsTotal = totalYolo;
-        this.recipesById = Map.copyOf(loadedRecipes);
+        this.recipesById = Collections.unmodifiableMap(loadedRecipes);
+    }
+
+    @Autowired private PublishedCatalog publications;
+
+    private record Snapshot(Map<Long, RecipeSpec> recipes, Map<String, PriceSpec> prices) {}
+
+    private Snapshot currentCatalog() {
+        if (publications == null) return new Snapshot(recipesById, pricesByKey);
+        var recipes = new LinkedHashMap<>(recipesById);
+        var recipeEdits = publications.latest("recipes");
+        recipes.replaceAll((id, original) -> {
+            var edit = recipeEdits.get(original.recipeKey());
+            if (edit == null) return original;
+            JsonNode values = edit.values();
+            List<String> steps = new ArrayList<>();
+            for (JsonNode step : values.path("steps")) steps.add(step.asString());
+            return new RecipeSpec(id, original.recipeKey(), original.foodId(), values.path("title").asString(),
+                    original.category(), original.servings(), "ESTIMATED_EXISTING_DATASET",
+                    original.sourceName(), true, false, List.copyOf(steps), original.ingredients());
+        });
+        var prices = new LinkedHashMap<>(pricesByKey);
+        var priceEdits = publications.latest("prices");
+        prices.replaceAll((key, original) -> {
+            var edit = priceEdits.get("COOK_HOME_INGREDIENT:" + key);
+            if (edit == null) return original;
+            JsonNode values = edit.values();
+            return new PriceSpec(key, original.unit(), original.basisQuantity(),
+                    values.path("lower").decimalValue(), values.path("reference").decimalValue(),
+                    values.path("upper").decimalValue(), original.region(), "ESTIMATED");
+        });
+        return new Snapshot(recipes, prices);
     }
 
     public CatalogResponse catalog() {
@@ -225,14 +253,15 @@ public class HitlCookHomeService {
     }
 
     public CatalogResponse catalog(Long userId, LocalDate date) {
+        Snapshot snapshot = currentCatalog();
         DailyNutritionDto daily = (dailyNutritionService != null && userId != null)
                 ? dailyNutritionService.summarize(userId, date, "bữa cơm nấu tại nhà")
                 : null;
         List<CatalogSummaryItem> items = new ArrayList<>();
-        for (RecipeSpec r : recipesById.values()) {
+        for (RecipeSpec r : snapshot.recipes().values()) {
             int priced = 0;
             for (RecipeIngredientSpec ing : r.ingredients()) {
-                PriceSpec ps = pricesByKey.get(ing.ingredientKey());
+                PriceSpec ps = snapshot.prices().get(ing.ingredientKey());
                 if (ps != null && ps.minimum() != null && ps.maximum() != null
                         && ps.unit().equalsIgnoreCase(ing.unit())) priced++;
             }
@@ -252,8 +281,9 @@ public class HitlCookHomeService {
     }
 
     public List<DiscoveryRecipeSummary> exportRecipesForDiscovery() {
+        Snapshot snapshot = currentCatalog();
         List<DiscoveryRecipeSummary> out = new ArrayList<>();
-        for (RecipeSpec r : recipesById.values()) {
+        for (RecipeSpec r : snapshot.recipes().values()) {
             if (r.title() == null || r.title().isBlank()) continue;
             List<String> ingTokens = new ArrayList<>();
             BigDecimal minTotal = BigDecimal.ZERO;
@@ -266,7 +296,7 @@ public class HitlCookHomeService {
                 if (ing.ingredientKey() != null && !ing.ingredientKey().isBlank()) {
                     ingTokens.add(ing.ingredientKey().trim().replace('_', ' '));
                 }
-                PriceSpec ps = pricesByKey.get(ing.ingredientKey());
+                PriceSpec ps = snapshot.prices().get(ing.ingredientKey());
                 if (ps != null && ps.minimum() != null && ps.maximum() != null
                         && ps.basisQuantity() != null && ps.basisQuantity().compareTo(BigDecimal.ZERO) > 0
                         && ps.unit().equalsIgnoreCase(ing.unit()) && ing.quantity() != null) {
@@ -319,18 +349,19 @@ public class HitlCookHomeService {
     }
 
     public CookHomeDishContract.Response dish(Long userId, CookHomeDishContract.Request request) {
+        Snapshot snapshot = currentCatalog();
         DailyNutritionDto daily = (dailyNutritionService != null && userId != null)
                 ? dailyNutritionService.summarize(userId, request != null ? request.date() : null, "bữa cơm nấu tại nhà")
                 : null;
         int people = request.effectivePeople();
         RecipeSpec recipe = null;
         if (request.recipeId() != null) {
-            recipe = recipesById.get(request.recipeId());
+            recipe = snapshot.recipes().get(request.recipeId());
             if (recipe == null) {
                 throw new RecommendationController.Failure(404, "RECIPE_NOT_FOUND");
             }
         } else if (request.foodId() != null) {
-            for (RecipeSpec candidate : recipesById.values()) {
+            for (RecipeSpec candidate : snapshot.recipes().values()) {
                 if (request.foodId().equals(candidate.foodId())) {
                     recipe = candidate;
                     break;
@@ -355,7 +386,7 @@ public class HitlCookHomeService {
                                 "RECIPE_UNAVAILABLE_FOR_BASE_FOOD",
                                 "Hiện chưa có công thức nấu tại nhà được xác minh cho món " + foodName
                                         + " trong danh mục 20 món nhận diện YOLO. Bạn có thể chọn một trong "
-                                        + recipesById.size() + " công thức món cơm gia đình có sẵn bên dưới hoặc tìm quán ăn gần đây."),
+                                        + snapshot.recipes().size() + " công thức món cơm gia đình có sẵn bên dưới hoặc tìm quán ăn gần đây."),
                         null,
                         daily);
             }
@@ -389,7 +420,7 @@ public class HitlCookHomeService {
             if (needToBuy) totalItemsToBuy++;
 
             CookHomeDishContract.CostRange lineCost;
-            PriceSpec ps = pricesByKey.get(ing.ingredientKey());
+            PriceSpec ps = snapshot.prices().get(ing.ingredientKey());
             if (!needToBuy) {
                 lineCost = new CookHomeDishContract.CostRange(BigDecimal.ZERO, BigDecimal.ZERO, "ESTIMATED");
             } else if (ps != null && ps.minimum() != null && ps.maximum() != null
@@ -468,12 +499,13 @@ public class HitlCookHomeService {
 
     /** Single-source-of-truth read-only recipe list for Admin workspace. */
     public List<Map<String, Object>> adminRecipesSnapshot() {
+        Snapshot snapshot = currentCatalog();
         List<Map<String, Object>> list = new ArrayList<>();
-        for (RecipeSpec r : recipesById.values()) {
+        for (RecipeSpec r : snapshot.recipes().values()) {
             int priced = 0;
             List<Map<String, Object>> ings = new ArrayList<>();
             for (RecipeIngredientSpec ing : r.ingredients()) {
-                PriceSpec ps = pricesByKey.get(ing.ingredientKey());
+                PriceSpec ps = snapshot.prices().get(ing.ingredientKey());
                 boolean hasPrice = ps != null && ps.minimum() != null && ps.maximum() != null
                         && ps.unit().equalsIgnoreCase(ing.unit());
                 if (hasPrice) priced++;
@@ -519,9 +551,10 @@ public class HitlCookHomeService {
 
     /** Single-source-of-truth read-only ingredient reference price list for Admin workspace. */
     public List<Map<String, Object>> adminIngredientPricesSnapshot() {
+        Snapshot snapshot = currentCatalog();
         List<Map<String, Object>> list = new ArrayList<>();
         long idx = 1;
-        for (PriceSpec ps : pricesByKey.values()) {
+        for (PriceSpec ps : snapshot.prices().values()) {
             Map<String, Object> row = new LinkedHashMap<>();
             row.put("id", idx++);
             row.put("priceType", "COOK_HOME_INGREDIENT");

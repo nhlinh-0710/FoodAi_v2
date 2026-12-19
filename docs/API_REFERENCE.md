@@ -3,7 +3,7 @@ Giữ /api/v1. Bearer JWT, JSON UTF-8 trừ POST /images/upload (multipart file)
 
 ## Phạm vi và xác thực
 
-[Chỉ mục OpenAPI 3](openapi.json) mô tả 58 đường dẫn, 65 thao tác khai báo, tham số đường dẫn, bearer và một số request. Chưa phải schema đầy đủ cho sinh client. Spring DTO và kiểm thử hợp đồng là nguồn đối chiếu. Các route nội bộ hoặc bị cấm không được mở qua gateway. Một số API kế thừa phục vụ catalog tùy chọn, không phải mọi thao tác đều có dữ liệu runtime.
+[Chỉ mục OpenAPI 3](openapi.json) mô tả 62 đường dẫn, 69 thao tác khai báo, tham số đường dẫn, bearer và một số request. Chưa phải schema đầy đủ cho sinh client. Spring DTO và kiểm thử hợp đồng là nguồn đối chiếu. Các route nội bộ hoặc bị cấm không được mở qua gateway. Một số API kế thừa phục vụ catalog tùy chọn, không phải mọi thao tác đều có dữ liệu runtime.
 
 | API sau /api/v1 | Hợp đồng |
 |---|---|
@@ -53,3 +53,14 @@ Cập nhật cả web và backend cùng lần. Client cũ có thể gặp 428, 4
 - Cả POST diary/meals và POST diary/confirm yêu cầu Idempotency-Key UUID cho từng ý định lưu. Chỉ dùng lại khóa cho đúng lần gửi lại cùng nội dung.
 - Admin tạo món, biến thể và khẩu phần bằng POST admin/{resource}. Thay đổi hoặc xóa qua PATCH và DELETE admin/{resource}/{id}. Cả ba cần Idempotency-Key. PATCH và DELETE dùng If-Match theo `version` của đối tượng quản trị, có nháy kép. Đọc lại bản con khi bản cha vừa thay đổi. Tên tài nguyên là foods, variants và portions. Dữ liệu hạt giống và liên kết nghiệp vụ có ràng buộc riêng.
 - [Ca gọi API có thể chạy lại](../tests/integration/workspace.py) bao gồm kiểm tra cập nhật lỗi, gửi trùng và xung đột.
+
+## Quản trị thay đổi danh mục từ V5
+
+| Phương thức và đường dẫn sau `/api/v1/admin/governance/` | Hợp đồng |
+|---|---|
+| GET `targets/{kind}/{id}` | `recipes` nhận ID công thức, `prices` nhận ID giá trong trang Admin, `sources` nhận ID biến thể. Trả version, name và values |
+| POST `targets/{kind}/{id}/reviews` | Gửi `changes` có đúng các trường của values và `reason` từ 1 đến 500 ký tự. Dùng phiên bản của target |
+| GET `reviews?state=PENDING&page=0` | Từng trang 10 mục. Lọc PENDING, APPROVED, REJECTED, WITHDRAWN hoặc ALL. So sánh oldValues với changes |
+| POST `reviews/{id}/decision` | Gửi `state` và `note` từ 1 đến 500 ký tự với phiên bản của đề xuất. Chỉ tác giả được rút, chỉ Admin khác được duyệt hoặc từ chối |
+
+Hai lệnh ghi dùng `If-Match` với phiên bản trong nháy kép và `Idempotency-Key` UUID v4. Khi gặp 409 do dữ liệu gốc đã đổi, đối chiếu lại, rút hoặc từ chối phiếu cũ rồi lập phiếu mới. Không chuyển bản chờ duyệt thành dữ liệu hiển thị cho User. Quy trình này quản lý các hiệu chỉnh từ màn phê duyệt, API chỉnh sửa biến thể hiện hành vẫn có quyền ghi trực tiếp theo hợp đồng R2.

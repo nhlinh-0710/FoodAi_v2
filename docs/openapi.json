@@ -1599,6 +1599,264 @@
           }
         }
       }
+    },
+    "/api/v1/admin/governance/targets/{kind}/{id}": {
+      "get": {
+        "tags": [
+          "CatalogReviewController"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "recipes",
+                "prices",
+                "sources"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "403": {
+            "description": "Không đủ quyền"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/governance/targets/{kind}/{id}/reviews": {
+      "post": {
+        "tags": [
+          "CatalogReviewController"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "recipes",
+                "prices",
+                "sources"
+              ]
+            }
+          },
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[a-f0-9]{64}\"$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "403": {
+            "description": "Không đủ quyền"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md"
+          },
+          "409": {
+            "description": "Xung đột phiên bản hoặc khóa"
+          },
+          "428": {
+            "description": "Thiếu If-Match"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "changes",
+                  "reason"
+                ],
+                "properties": {
+                  "changes": {
+                    "type": "object"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/governance/reviews": {
+      "get": {
+        "tags": [
+          "CatalogReviewController"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "APPROVED",
+                "REJECTED",
+                "WITHDRAWN",
+                "ALL"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "403": {
+            "description": "Không đủ quyền"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/governance/reviews/{id}/decision": {
+      "post": {
+        "tags": [
+          "CatalogReviewController"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          {
+            "in": "header",
+            "name": "If-Match",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\"[a-f0-9]{64}\"$"
+            }
+          },
+          {
+            "in": "header",
+            "name": "Idempotency-Key",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Thành công"
+          },
+          "403": {
+            "description": "Không đủ quyền"
+          },
+          "default": {
+            "description": "Xem API_REFERENCE.md"
+          },
+          "409": {
+            "description": "Xung đột phiên bản hoặc khóa"
+          },
+          "428": {
+            "description": "Thiếu If-Match"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "note",
+                  "state"
+                ],
+                "properties": {
+                  "note": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "APPROVED",
+                      "REJECTED",
+                      "WITHDRAWN"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        }
+      }
     }
   }
 }
